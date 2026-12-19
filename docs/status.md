@@ -4,7 +4,7 @@
 
 ## Tiếp tục từ R13
 
-Đọc [kế hoạch R13–R18](roadmap.md#kế-hoạch-r13r18). Bước đầu là chấm thời lượng các tuyến R11 và R12 trên S4, S5 trước khi tối ưu lại.
+Xem [ba hướng nghiên cứu](roadmap.md#three-tracks) và [kế hoạch R13–R18](roadmap.md#a-applied-optimization). Bước đầu là chấm thời lượng các tuyến R11 và R12 trên S4, S5 trước khi tối ưu lại.
 
 Nhánh chính là `master`. Các thư mục `runs/`, `cache/`, `data/` và `.venv/` chỉ có trên máy chạy nghiên cứu. Nếu mới clone, có thể xem ngay báo cáo HTML đã lưu. Để tính lại cần chuẩn bị dữ liệu đầu vào và môi trường theo [hướng dẫn](reproduce.md).
 

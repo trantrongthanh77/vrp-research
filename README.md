@@ -53,7 +53,7 @@ The solver ran for 20 seconds per configuration. Post-processing took another 7â
 | Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | Freeze the evaluator, generate candidate operators on development instances, and compare them on held-out instances under equal runtime budgets. Record generation costs and failed attempts. |
 | External benchmarks | Do improvements transfer to standard problems with time windows? | Validate the scoring rules on public test instances and publish a reproducible solver baseline before attempting a competition submission. |
 
-The [applied research roadmap](docs/roadmap.md) covers R13â€“R18, including spatial quality, trade-offs between objectives, independent delivery days and learning from human edits.
+The [research roadmap](docs/roadmap.md) connects [applied optimization](docs/roadmap.md#a-applied-optimization), [automated algorithm discovery](docs/roadmap.md#b-automated-algorithm-discovery) and [external benchmarks](docs/roadmap.md#c-external-benchmarks). Start with the [first research cycle](docs/roadmap.md#first-research-cycle).
 
 ## Why distance estimates matter
 
