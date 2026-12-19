@@ -6,7 +6,7 @@ Bản đầu ngày 19/12/2026 · [Bối cảnh và ví dụ E00](../README.md)
 
 **Câu hỏi xuyên suốt** — Với cùng đội xe, cùng đơn hàng và cùng thời gian tính, cần biết chi tiết mạng đường đến mức nào để ghép đúng chuyến? Khi đã có dữ liệu đủ tốt, thuật toán và kinh nghiệm con người mỗi bên còn cải thiện được bao nhiêu?
 
-Thời gian 12–18 tháng là dự kiến cho dự án cá nhân làm bán thời gian. Có thể dừng sau bất kỳ chặng nào nếu đã trả lời được câu hỏi. [R0 đã hoàn thành trên dữ liệu giả lập](experiments/R0.md). [R1 đã đo trên bản đồ Việt Nam](experiments/R1.md). [Báo cáo R2–R7](experiments/R2-R7.md) và [lệnh tái lập](reproduce.md) ghi nhận vòng thử đầu tiên. Lịch bên dưới là dự kiến nghiên cứu sâu, không dùng thời gian chạy các ví dụ để thay cho kiểm chứng dài hạn.
+Lộ trình dự kiến kéo dài 12–18 tháng. Có thể dừng sau bất kỳ chặng nào nếu đã trả lời được câu hỏi. [R0 đã hoàn thành trên dữ liệu giả lập](experiments/R0.md). [R1 đã đo trên bản đồ Việt Nam](experiments/R1.md). [Báo cáo R2–R7](experiments/R2-R7.md) và [lệnh tái lập](reproduce.md) ghi nhận vòng thử đầu tiên. Lịch bên dưới là dự kiến nghiên cứu sâu, không dùng thời gian chạy các ví dụ để thay cho kiểm chứng dài hạn.
 
 ### Trạng thái ngày 19/12/2026
 
@@ -72,7 +72,7 @@ Các vòng dưới đây chưa triển khai. Giữ lại nghiệm R11 và R12 đ
 
 **Hoàn thành ngày 19/12/2026.** [Báo cáo R1](experiments/R1.md) và [CSV](experiments/R1.csv) ghi nhận 13 đợt E10/E11, ba nhánh A/B/C và hai phép thử D ở 500 và 1.000 điểm. Giữ C làm bộ chấm cho R2. Sau khi chạy bộ thử, kiểm lại ngoại tuyến bằng `python -m experiments.verify_r1`.
 
-Dựng OSRM theo [kế hoạch dữ liệu](../README.md). Bắt đầu với một kho giả lập ở Bình Dương, các điểm dọc trục miền Tây và một nhóm theo hướng Đồng Nai. Có thêm đối chứng nội thành đông điểm. Với bản đồ không có ranh giới phường phù hợp, dùng vùng giả lập có nhãn rõ ràng. Không suy kết quả về địa giới thật từ vùng tự tạo.
+Dựng OSRM theo [hướng dẫn R1](experiments/R1.md). Bắt đầu với một kho giả lập ở Bình Dương, các điểm dọc trục miền Tây và một nhóm theo hướng Đồng Nai. Có thêm đối chứng nội thành đông điểm. Với bản đồ không có ranh giới phường phù hợp, dùng vùng giả lập có nhãn rõ ràng. Không suy kết quả về địa giới thật từ vùng tự tạo.
 
 **E10.** Tạo các bộ 50, 200, 500 và 1.000 điểm, giữ cả số đơn lẫn số tọa độ duy nhất. Đo riêng thời gian chuẩn bị mạng đường một lần, tạo ma trận mỗi đợt, giải và chấm lại. Ghi RAM đỉnh, dung lượng lưu, số cặp không có đường và khoảng cách từ tọa độ đến điểm bám đường. Lưu phiên bản để chạy lại khi dữ liệu nguồn thay đổi.
 
