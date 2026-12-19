@@ -1,0 +1,51 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R12 · Ghép chuyến</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:3vw;background:#f1f5f4;color:#193642;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+section{margin:16px 0;background:white;padding:18px;border-radius:14px;border:1px solid #d9e5e3}
+h1,h2,p{margin:5px 0 12px}h1{font-size:clamp(23px,4vw,34px)}h2{font-size:19px}
+small,p{color:#50676d}button,a{font:inherit;color:#006960}button{cursor:pointer;background:white;border:1px solid #bbcfcf;border-radius:7px;padding:5px 10px;margin:2px}
+button:hover,tr.active{background:#e3f5ef}button[aria-pressed=true]{color:white;background:#006960}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:7px;border-bottom:1px solid #e0eae7}th:first-child,td:first-child{text-align:left}
+b{color:#006960}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}svg{background:#f4f7f7;width:100%;display:block;border-radius:9px}mark{background:#ffdfaa;padding:2px 4px;border-radius:5px}
+@media(max-width:650px){.pair{grid-template-columns:1fr}section{padding:10px}}
+</style>
+<small>VRP PLAYGROUND　 /　 R12　 ·　 500 ĐƠN</small>
+<h1>Giảm số chuyến bằng cách ghép đơn</h1>
+<div id="tabs"></div><section id="summary"></section>
+<section id="detail"></section>
+<p>Đơn và giá giả lập · Chi phí theo mét OSRM và phí cố định từng loại xe. Thời gian ghép tính riêng sau 20 giây chạy solver. <a href="R12.csv">Tải CSV</a> · <a href="R11.html#payload">Xem tuyến gốc R11</a></p>
+<script>
+const {rows,points,jobs,types}=__DATA__, el=id=>document.getElementById(id), n=v=>v.toLocaleString('vi-VN'), km=m=>n(m/1000), btn=(label,action,on)=>`<button aria-pressed="${on}" onclick="${action}">${label}</button>`
+let list,run,step
+function select(name,index=0){
+ list=rows.filter(r=>r.name===name).sort((a,b)=>a.after_vnd-b.after_vnd)
+ run=list[index]
+ el('tabs').innerHTML=['S4','S5'].map(x=>btn(x==='S4'?'S4 · Đô thị':'S5 · Hỗn hợp',`select('${x}')`,x===name)).join('')
+ el('summary').innerHTML=`<h2>Chi phí thấp nhất sau ghép · ${n(list[0].after_vnd)} ₫</h2>
+ <p>${list.filter(r=>r.saved).length}/8 phương án giảm chi phí. Chọn một cấu hình để xem chi tiết bên dưới.</p>
+ <div class="scroll"><table><thead><tr><th>Đội xe / Cấu hình</th><th>Số xe</th><th>Trước (₫)</th><th>Sau (₫)</th><th>Tiết kiệm (₫)</th><th>Δ km</th><th>Ghép (ms)</th></tr></thead><tbody>
+ ${list.map((r,i)=>`<tr class="${i===index?'active':''}"><td>${btn((r.fleet==='mixed'?'Hỗn hợp':'1 tấn')+' · '+({py42:'PyVRP 42',py43:'PyVRP 43',pci:'PCI + GLS',savings:'Savings + GLS'})[r.config],`select('${name}',${i})`,i===index)}</td><td>${r.used} → ${r.remaining}</td><td>${n(r.before_vnd)}</td><td>${n(r.after_vnd)}</td><td><b>${n(r.saved)}</b></td><td>${km(r.after_m-r.before_m)}</td><td>${n(r.extra_s*1000)}</td></tr>`).join('')}</tbody></table></div>`
+ show(0)
+}
+function show(k,focus=0){
+ step=run.steps[k]
+ const box=el('detail')
+ if(!step){box.innerHTML='Không tìm được cách bỏ trọn một chuyến mà vẫn giảm chi phí và đủ tải trong phạm vi tìm kiếm.';return}
+ const s=step, src=s.removed, ids=src.route.slice(1,-1), color=['#087466','#5250bf','#b14975','#1472b8','#866528','#9b3e27','#53912d','#63345f']
+ const moved=t=>t.route.filter(x=>ids.includes(x)),load=t=>`Xe ${t.id} · ${n(t.kg)} kg · ${n(t.liters)} L`
+ box.innerHTML=run.steps.map((z,i)=>btn(`Bước ${i+1} · Bỏ xe ${z.removed.id}`,`show(${i})`,i===k)).join('')+`
+ <h2>${load(src)} → ${s.after.length} xe nhận</h2>
+ <p>Chuyển ${ids.length} đơn · Tiết kiệm ${n(s.saved)} ₫ · Δ ${km(s.delta_m)} km trong bước này. Số xe giữ theo R11.</p>
+ <div class="scroll"><table><tr><th>${btn('Tất cả',`show(${k})`,!focus)}</th><th>Đơn nhận</th><th>kg trước → sau / tối đa</th><th>L trước → sau / tối đa</th><th>Δ km</th></tr>
+ ${s.after.map((t,i)=>{const a=s.before[i],u=types[t.kind];return `<tr class="${focus===t.id?'active':''}"><td><span style="color:${color[i]}">●</span> ${btn('Xe '+t.id,`show(${k},${t.id})`,focus===t.id)}</td><td>${moved(t).map(x=>'#'+x).join(', ')}</td><td>${n(a.kg)} → ${n(t.kg)} / ${n(u.kg)}</td><td>${n(a.liters)} → ${n(t.liters)} / ${n(u.liters)}</td><td>${km(t.meters-a.meters)}</td></tr>`}).join('')}</table></div>
+ <p>Chọn xe để xem riêng. Vòng cam đánh dấu đơn vừa chuyển. Rê chuột lên điểm để xem tải. Sơ đồ chỉ hiển thị điểm giao của các xe liên quan.</p>`
+ const chosen=t=>!focus||t.id===focus, targets=s.after.filter(chosen), all=targets.flatMap(t=>t.route.slice(1,-1)),p=points[run.name]
+ const axis=d=>all.map(x=>p[x][d]), min=d=>Math.min(...axis(d)), max=d=>Math.max(...axis(d)), mid=[0,1].map(d=>(min(d)+max(d))/2),scale=Math.min(424/Math.max(.0001,max(0)-min(0)),260/Math.max(.0001,max(1)-min(1)))
+ const panel=before=>`<div><b>${before?'Trước ghép':'Sau ghép'}</b><svg viewBox="0 0 460 300">${all.slice().sort((a,b)=>Number(ids.includes(a))-Number(ids.includes(b))).map(x=>{
+ const change=ids.includes(x),i=s.after.findIndex(t=>t.route.includes(x)),source=before&&change
+ return `<circle cx="${230+scale*(p[x][0]-mid[0])*.98}" cy="${150-scale*(p[x][1]-mid[1])}" r="${change?6:4}" fill="${source?'#182936':color[i]}" stroke="${change?'#ff9c29':'white'}" stroke-width="${change?3:1}"><title>#${x} · Xe ${source?src.id:s.after[i].id} · ${jobs[x][0]} kg · ${jobs[x][1]} L</title></circle>`}).join('')}</svg></div>`
+ box.innerHTML+='<div class="pair">'+panel(true)+panel(false)+'</div>'+targets.map(t=>`<p><b>Xe ${t.id}</b> · ${t.route.map(x=>!x?'Kho':ids.includes(x)?`<mark>#${x}</mark>`:'#'+x).join(' → ')}</p>`).join('')
+}
+select('S5')
+</script></html>

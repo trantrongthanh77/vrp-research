@@ -1,0 +1,47 @@
+<section id="explorer">
+<style>
+#explorer{--a:#006f68;--b:#9838ae}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.side{border-top:3px solid;padding:8px 0;color:var(--a)}.side:nth-child(2){color:var(--b)}
+.side select{max-width:100%;padding:7px;margin:3px 0}
+.atlas{width:100%;height:clamp(360px,54vh,620px);touch-action:none;cursor:grab;background:#eef2ed;border-radius:9px;display:block}
+.atlas:active{cursor:grabbing}
+#explorer nav{margin:10px 0;font-size:13px}
+#explorer button{font-size:13px;padding:6px 10px}
+.stops button{width:100%;display:flex;justify-content:space-between;border:0;border-bottom:1px solid #e5ebeb;border-radius:0;text-align:left;gap:4px;flex-wrap:wrap}
+.stops button:hover,.stops button.active{background:#fff1c9}
+.stops button.shared{font-weight:700;color:#00685b}
+#match{font-size:14px;margin-top:9px}
+@media(max-width:660px){.pair{gap:6px}.side{font-size:13px}.side select,#explorer button{font-size:12px;padding:5px}}
+
+#maps{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#explorer.split #maps{grid-template-columns:repeat(2,minmax(0,1fr))}
+#explorer:not(.split) #second,#explorer:not(.overlay) #layers,#explorer:not(.overlay) #match,#explorer:not(.overlay) #sync,#explorer.single .side:nth-child(2),#explorer.single #list1,#explorer.fleet details,#explorer.split details,#explorer.fleet #truck0,#explorer.split #truck0,#explorer.split #truck1,#explorer.fleet #local,#explorer.split #local,#explorer.fleet #fit,#explorer.split #fit{display:none}
+#explorer.single .pair{grid-template-columns:1fr}
+#hint{color:#445b5c;font-size:14px}
+@media(max-width:650px){#explorer.split #maps{grid-template-columns:1fr}.split .atlas{height:300px}}
+#winner{background:#e6f6ef;border-radius:8px;padding:12px;color:#075841;margin:8px 0}
+#explorer.single.detail #clusters,#explorer.overlay #clusters{display:none}
+#picked{font-weight:600}
+</style>
+<h2>Bản đồ điều phối</h2>
+<div id="winner"></div><nav id="views"><button id="fleet">Toàn đội xe</button><button id="detail">Chi tiết xe</button><button id="split">Hai bản đồ A / B</button><button id="overlay">Chồng hai tuyến</button></nav>
+<div id="hint"></div>
+<small id="scope"></small>
+<div class="pair" id="configs"></div>
+<nav id="clusters"><label><input type="checkbox" id="dots" checked> Chỉ hiện điểm giao</label>
+<select id="region" aria-label="Phóng tới khu vực"></select>
+<button id="clearPick">Bỏ chọn xe</button><button id="fitPick">Vừa nhóm điểm</button>
+<span id="picked" aria-live="polite"></span></nav>
+<nav><button id="sync">Ghép lại theo điểm chung</button><span id="layers"><label><input id="va" type="checkbox" checked> Tuyến A</label><label><input id="vb" type="checkbox" checked> Tuyến B</label></span></nav>
+<nav id="visuals"><label><input id="hulls" type="checkbox"> Vùng bao từng xe</label>
+<label><input id="hideDepot" type="checkbox"> Ẩn chặng kho</label>
+<small>Vùng bao nối các điểm ngoài cùng, có thể phủ cả sông hoặc đất trống. Tổng km luôn tính cả đi và về kho.</small></nav>
+<div id="legInfo" aria-live="polite"></div>
+<div id="maps"><canvas class="atlas" id="geo" aria-label="Bản đồ chính"></canvas><canvas id="second" class="atlas" aria-label="Đội xe B"></canvas></div>
+<nav><button id="plus">＋</button><button id="minus">−</button><button id="fit">Vừa tuyến</button><button id="local">Chỉ điểm giao</button><button id="all">Toàn vùng</button><small>Kéo để di chuyển · Cuộn để thu phóng</small></nav>
+<small>Đường chính và sông © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Lộ trình OSRM car giản lược · Kho hình vuông</small>
+<div id="match"></div>
+<details open><summary>Thứ tự giao · Bấm từng dòng để phóng tới chặng đi vào điểm đó</summary>
+<div class="pair"><div class="stops" id="list0"></div><div class="stops" id="list1"></div></div></details>
+</section>

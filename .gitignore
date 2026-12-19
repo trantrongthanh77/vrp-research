@@ -1,0 +1,18 @@
+# Local inputs and generated routing data
+/data/
+/runs/
+/cache/
+*.osm.pbf
+*.osrm
+*.osrm.*
+*.sqlite*
+*.mbtiles
+
+# Local settings and environments
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/

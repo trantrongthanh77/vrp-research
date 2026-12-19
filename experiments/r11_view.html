@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R11 · Tải từng xe</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;font:15px/1.45 "Segoe UI",sans-serif;color:#152f34}
+main{max-width:1260px;margin:auto;padding:22px}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+header{justify-content:space-between;color:#176455;font-weight:700;letter-spacing:1px;font-size:12px}
+h1{font-size:clamp(23px,4vw,34px);margin:9px 0 15px;letter-spacing:-1px}h2{font-size:18px;margin:0}
+button,select{font:600 14px "Segoe UI",sans-serif;cursor:pointer;border-radius:7px;border:1px solid #c3d3d0;background:white;color:inherit;padding:9px 13px}
+button:hover{border-color:#04796b}button:disabled{opacity:.5;cursor:auto}.on{color:#fff;background:#105f51}
+section{margin:12px 0;background:white;border:1px solid #d9e5e2;padding:16px;border-radius:12px}
+p,small{color:#496065}p{margin:9px 0}a{color:#106558}.scroll{overflow:auto}table{font-size:14px;white-space:nowrap;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px;border-bottom:1px solid #dfeae7}td:first-child,th:first-child{text-align:left}tbody tr:first-child{background:#e7f6ef}#cases button{flex:1;white-space:nowrap}input{accent-color:#086754}
+@media(max-width:720px){main{padding:10px}section{padding:10px}#cases button{padding:7px;font-size:13px}}
+ .capacity{min-width:152px;font-size:13px;font-variant-numeric:tabular-nums}
+.capacity div{height:6px;background:#e4edeb;border-radius:8px;overflow:hidden;margin:4px 0}
+.capacity i{display:block;background:#097f70;height:100%}
+.gauges{display:flex;flex-wrap:wrap;gap:14px;color:#1f3941;margin:8px 0}
+.trucks{max-height:430px}.trucks th{position:sticky;top:0;background:#edf5f3}.trucks tbody tr:first-child{background:white}.trucks td{padding:6px}.trucks tr:hover{background:#f1f7f5}
+#payload select{font-size:13px}#configs{scroll-margin-top:12px}
+</style>
+<main><header>VRP PLAYGROUND &nbsp; / &nbsp; R11 <a href="R10.html">← R10 · Địa bàn</a><a href="#payload">Xem tải từng xe ↓</a></header>
+<h1>Chia tải giữa các loại xe</h1>
+<nav id="cases"></nav>
+<p id="desc"></p>
+<section id="experiment" hidden></section>
+<!--EXPLORER-->
+<section id="payload">
+<h2>Tải từng xe khi rời kho</h2>
+<p id="fleetTitle"></p>
+<nav><select id="which" aria-label="Đội xe"><option value="0">Phương án A</option><option value="1">Phương án B</option></select>
+<select id="order" aria-label="Sắp xếp xe"><option value="truck">Theo số xe</option><option value="kg">Tải kg thấp trước</option><option value="liters">Thể tích thấp trước</option><option value="distance">Xa nhất trước</option><option value="spare">Còn nhiều chỗ nhất</option></select>
+<select id="kind" aria-label="Loại xe"><option value="all">Tất cả loại xe</option><option value="0">0,5 tấn</option><option value="1">1 tấn</option><option value="2">2 tấn</option></select></nav>
+<p>Bấm số xe để mở tuyến. Hai thanh thể hiện lượng đã dùng trên sức chứa của xe. Đơn nặng có thể hết tải trước khi đầy thùng.</p>
+<div class="scroll trucks"><table><thead><tr><th>Xe</th><th>Đơn</th><th>Khối lượng (kg)</th><th>Thể tích (L)</th><th>Km</th><th>Chi phí (₫)</th></tr></thead><tbody id="trucks"></tbody></table></div>
+</section>
+<section><h2>So sánh đội xe · 20 giây mỗi lượt</h2>
+<p>Tỷ lệ sử dụng tính trên tổng sức chứa các xe đã xuất phát. Cột số xe lần lượt ghi số xe 0,5 / 1 / 2 tấn đã dùng.</p>
+<div class="scroll"><table><thead><tr><th>Phương án</th><th>Chi phí (₫)</th><th>Km</th><th>Xe chạy</th><th>Số xe</th><th>Tải kg</th><th>Thể tích</th></tr></thead><tbody id="results"></tbody></table></div><p id="missing"></p>
+<details><summary>Giả định về xe và đơn giá</summary><p>Đội hỗn hợp gồm 18 xe 500 kg / 1.200 L, 24 xe 1.000 kg / 2.000 L và 12 xe 2.000 kg / 3.700 L. Đội đối chứng có 57 xe 1 tấn. Hai đội đều có thể chở 57 tấn và 114.000 L.</p><p>Chi phí giả lập cho 3 loại xe lần lượt là 70.000, 100.000 và 160.000 ₫ mỗi xe sử dụng, cộng 4, 5 và 7 ₫/m. Kho Thủ Dầu Một. Dùng OSRM car cho mọi xe. Chưa áp dụng giờ cấm tải, ca làm việc và thời gian giao hàng.</p></details>
+<p><a href="R11-trucks.csv">CSV từng xe</a> · <a href="R11-orders.csv">CSV đơn hàng</a> · <a href="R11.csv">CSV benchmark</a></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=(v,k=2)=>v.toLocaleString('vi-VN',{maximumFractionDigits:k})
+const cases={S4:'Đô thị TP.HCM',S5:'Đô thị, trục đường và điểm rải rác'}
+let scenario='S4',n=500,rows=[]
+function label(r){
+ if(r.change)return 'Thử ghép · Hỗn hợp PyVRP 42'
+ const [fleet,c]=r.config.split('-')
+ return (fleet==='mixed'?'Hỗn hợp':'Toàn xe 1 tấn')+' · '+({pci:'OR-Tools PCI + GLS',savings:'OR-Tools Savings + GLS',py42:'PyVRP 42',py43:'PyVRP 43'})[c]
+}
+const pct=(x,y)=>fmt(100*x/y,1)+'%'
+function bar(x,y){
+ return '<div class="capacity">'+fmt(x)+' / '+fmt(y)+' · <b>'+pct(x,y)+'</b><div><i style="width:'+100*x/y+'%"></i></div></div>'
+}
+function headline(best){
+ const alt=rows.filter(r=>r.valid&&!r.change&&r.fleet!==best.fleet).sort((a,b)=>a.vnd-b.vnd)[0]
+ return '<b>Chi phí thấp nhất · '+label(best)+'</b><br>'+fmt(best.vnd)+' ₫ · '+best.used+' xe · '+km(best.total_m)+(alt?' · giảm '+pct(alt.vnd-best.vnd,alt.vnd)+' so với lượt tốt nhất của đội còn lại':'')
+}
+const statsFor=i=>d.loads[$('cfg'+i).value]
+const rowFor=i=>d.rows.find(r=>r.config+'/'+r.budget===$('cfg'+i).value)
+function shortLoad(i,j){
+ const t=statsFor(i)[j],cap=d.types[t.kind]
+ return fmt(t.kg)+'/'+fmt(cap.kg)+' kg · '+fmt(t.liters)+'/'+fmt(cap.liters)+' L'
+}
+function showPicked(){
+ if(!anchor)return
+ const a=vehicleFor(0),b=vehicleFor(1)
+ $('picked').textContent='Đơn #'+anchor+' · '+d.jobs[anchor][0]+' kg / '+d.jobs[anchor][1]+' L · A xe '+(a+1)+' · '+shortLoad(0,a)+(view==='split'?' | B xe '+(b+1)+' · '+shortLoad(1,b)+' · '+common(run(0)[a],run(1)[b]).length+' đơn chung':'')
+}
+function showStats(i,r,minutes){
+ const stat=rowFor(i),t=statsFor(i)[+$('truck'+i).value],cap=d.types[t.kind]
+ $('stats'+i).innerHTML=isFleet()?stat.used+'/'+stat.available+' xe · '+fmt(stat.vnd)+' ₫ · '+fmt(stat.kg_pct,1)+'% tải kg · '+fmt(stat.liters_pct,1)+'% thể tích':
+ '<b>'+fmt(cap.kg/1000)+' tấn · '+(r.length-2)+' đơn</b> · '+km(t.meters)+' · '+fmt(t.vnd)+' ₫ · '+Math.floor(minutes/60)+' giờ '+minutes%60+' phút lái<div class="gauges"><div>Khối lượng (kg)'+bar(t.kg,cap.kg)+'</div><div>Thể tích (L)'+bar(t.liters,cap.liters)+'</div></div>Còn '+fmt(cap.kg-t.kg)+' kg và '+fmt(cap.liters-t.liters)+' L'
+}
+function loadTable(){
+ const side=+$('which').value,stat=rowFor(side),kind=$('kind').value
+ $('fleetTitle').textContent=label(stat)+' · '+stat.used+' xe chạy · '+(stat.available-stat.used)+' xe dự phòng · 0,5 / 1 / 2 tấn đã dùng '+[stat.small,stat.medium,stat.large].join(' / ')
+ const data=statsFor(side).map((t,j)=>{
+   const cap=d.types[t.kind],kg=t.kg/cap.kg,liters=t.liters/cap.liters
+   return {t,j,cap,kg,liters,truck:j,distance:-t.meters,spare:Math.max(kg,liters)}
+ }).filter(o=>kind==='all'||o.t.kind===+kind)
+ const field=$('order').value
+ data.sort((a,b)=>a[field]-b[field])
+ $('trucks').innerHTML=data.map(({t,j,cap})=>'<tr><td><button data-vehicle="'+j+'" style="border-left:5px solid '+routeColor(j)+'">Xe '+(j+1)+' · '+fmt(cap.kg/1000)+' t</button></td><td>'+(run(side)[j].length-2)+'</td><td>'+bar(t.kg,cap.kg)+'</td><td>'+bar(t.liters,cap.liters)+'</td><td>'+fmt(t.meters/1000)+'</td><td>'+fmt(t.vnd)+'</td></tr>').join('')||'<tr><td colspan="6">Không có xe loại này trong phương án đã chọn.</td></tr>'
+}
+for(const id of ['order','kind','which'])$(id).onchange=loadTable
+$('trucks').onclick=e=>{
+ if(e.target.dataset.vehicle==null)return
+ anchor=0
+ const i=+$('which').value
+ if(i){swapSides();reversedDetail=!reversedDetail;$('which').value='0'}
+ $('truck0').value=e.target.dataset.vehicle
+ setView('detail')
+ match()
+ $('configs').scrollIntoView({block:'start'})
+}
+function render(){
+ rows=archive[scenario].rows
+ $('cases').innerHTML=Object.keys(cases).map(s=>'<button data-case="'+s+'" class="'+(scenario===s?'on':'')+'">'+s+' · '+cases[s]+'</button>').join('')
+ $('desc').textContent='500 đơn từ 20 đến 450 kg · 48.440 kg · 93.663 L · Cùng tập tải cho hai đội xe'
+ $('which').value='0';$('order').value='truck';$('kind').value='all'
+ initMap()
+ const trial=rows.find(r=>r.change)
+ $('experiment').hidden=!trial
+ if(trial){
+   const c=trial.change
+   $('experiment').innerHTML='<b>Thử ghép sau khi chạy · ngoài bảng xếp hạng</b><p>Chuyển đơn #'+c.point+' từ xe '+(c.source+1)+' sang xe '+(c.target+1)+' của đội hỗn hợp PyVRP 42. Giảm một xe và '+fmt(c.saving)+' ₫. Sau khi bỏ xe trống, xe nhận mang số '+(c.after+1)+' ở B.</p><button id="compareMove">Xem trước và sau khi ghép</button>'
+   $('compareMove').onclick=()=>{
+     reversedDetail=false
+     $('cfg0').value='mixed-py42/'+rows.find(r=>r.config==='mixed-py42').budget
+     $('cfg1').value=trial.config+'/'+trial.budget
+     vehicles(0);vehicles(1)
+     anchor=c.point
+     $('hideDepot').checked=false
+     setView('overlay')
+     $('configs').scrollIntoView({block:'start'})
+   }
+ }
+ $('results').innerHTML=rows.filter(r=>r.valid&&!r.change).sort((a,b)=>a.vnd-b.vnd).map(r=>'<tr><td>'+label(r)+'</td><td>'+fmt(r.vnd)+'</td><td>'+fmt(r.total_m/1000)+'</td><td>'+r.used+'/'+r.available+'</td><td>'+[r.small,r.medium,r.large].join(' / ')+'</td><td>'+fmt(r.kg_pct)+'%</td><td>'+fmt(r.liters_pct)+'%</td></tr>').join('')
+ $('missing').textContent=rows.filter(r=>!r.valid).map(r=>'Chưa xác nhận tuyến trong hạn cho '+label(r)+'.').join(' ')
+}
+/*EXPLORER*/
+$('cases').onclick=e=>{if(e.target.dataset.case){scenario=e.target.dataset.case;render()}}
+render()
+</script></html>

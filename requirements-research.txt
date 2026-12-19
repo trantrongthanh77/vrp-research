@@ -1,0 +1,6 @@
+# Optional research tools. The offline web demo only uses the standard library.
+ortools==9.15.6755
+pyvrp==0.14.1
+optuna==5.1.0
+osmium==4.4.0
+shapely==2.2.0

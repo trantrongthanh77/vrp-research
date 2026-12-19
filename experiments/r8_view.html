@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VRP Playground · So sánh liên tỉnh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#142f31;font:15px/1.5 'Segoe UI',sans-serif}main{max-width:1150px;margin:auto;padding:32px 20px}
+header{letter-spacing:2px;color:#076450;font-weight:700;font-size:12px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1.1px;line-height:1.2;margin:12px 0}p,small{color:#526667}
+nav,.filters,.key{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.filters{justify-content:space-between;margin:24px 0 12px}
+button,select{border:1px solid #c8d5d3;padding:9px 14px;border-radius:7px;color:inherit;font:600 14px 'Segoe UI',sans-serif;cursor:pointer;background:#fff}
+.on{color:white;background:#105f51;border-color:#105f51}
+section{background:white;border:1px solid #dbe4e2;border-radius:12px;padding:18px;margin:12px 0}
+h2{font-size:18px;margin:0}.key{font-size:13px;margin:6px 0}.key b{padding-right:16px}.py{color:#7544ad}.ort{color:#007663}
+#bars{margin:15px 0}.bar{display:grid;grid-template-columns:205px 1fr 95px;gap:12px;padding:4px 0;align-items:center;font-size:13px}
+.track{position:relative;height:15px;background:#f5f7f7;border-radius:3px}.track i{position:absolute;top:2px;height:11px;background:currentColor;border-radius:2px}.track:before{content:"";position:absolute;left:var(--zero);top:-4px;bottom:-4px;border-left:1px solid #526667}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}#summary{font-size:14px;margin:8px 0}.scroll{overflow:auto}table{white-space:nowrap;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e7eeee}td:first-child,th:first-child{text-align:left}th{color:#566568;font-weight:600}footer{margin:20px 0;font-size:13px;color:#4b6461}a{color:#076450}
+@media(max-width:640px){.bar{grid-template-columns:130px 1fr 63px;gap:6px;font-size:12px}main{padding:20px 10px}section{padding:12px}}
+</style>
+<main>
+<header>VRP PLAYGROUND &nbsp; / &nbsp; R8</header>
+<h1>Giao hàng liên tỉnh</h1><a href="R10.html">Mở R10 · Đô thị và đơn hỗn hợp →</a>
+<p>Kho Thủ Dầu Một · 6 cụm giao · 100 kg mỗi điểm · xe 1 tấn quay về kho</p>
+<div class="filters"><nav id="size"></nav><nav><select id="time" aria-label="Mốc thời gian"><option value="1">1 giây</option><option value="5">5 giây</option><option value="10">10 giây</option><option value="30" selected>30 giây</option></select><select id="mode" aria-label="Khởi tạo"><option value="all">Mọi khởi tạo</option><option value="cold">Tự khởi tạo</option><option value="warm">Dùng tuyến R1</option></select></nav></div>
+<!--EXPLORER-->
+<section>
+<h2>Quãng đường tiết kiệm so với R1</h2>
+<div class="key"><b class="ort">● OR-Tools</b><b class="py">● PyVRP</b>Thanh bên phải mốc 0 là đi ngắn hơn. Đơn vị km.</div>
+<div id="summary"></div><div id="bars"></div>
+<small>R1 là phương án ghép điểm thuận đường theo ma trận OSRM. Dấu “—” nghĩa là chưa ghi nhận phương án khả thi ở mốc đã chọn. R1 → chỉ các lượt dùng phương án R1 để khởi tạo.</small>
+</section>
+<section>
+<h2>Chuyến dài nhất đi qua đâu?</h2>
+<p>Chọn một lượt để xem thứ tự các cụm giao của chuyến dài nhất ở cuối lượt. Các cụm do bộ sinh R1 gán, không phải ranh giới hành chính.</p>
+<select id="pick" aria-label="Chọn cấu hình"></select>
+<div id="journey" style="padding:14px 0 0;line-height:2"></div>
+</section>
+<section>
+<h2>Đối chiếu ở cuối mỗi lượt</h2>
+<p>Thời gian gồm dựng mô hình và tìm kiếm. Cột khác cụm đếm số chuyến có khách ở ít nhất hai cụm. Đi qua hai cụm có thể thuận đường.</p>
+<div class="scroll"><table><thead><tr><th>Cấu hình</th><th>Trần (s)</th><th>Chạy (s)</th><th>Đầu tiên (s)</th><th>Tổng km</th><th>Giữa khách (km)</th><th>Khác cụm</th><th>Chi phí (₫)</th></tr></thead><tbody id="results"></tbody></table></div>
+</section>
+<footer>PCI = Parallel Cheapest Insertion · LCI = Local Cheapest Insertion · Path = Path Cheapest Arc · GD = Greedy Descent · GLS = Guided Local Search · SA = Simulated Annealing. Đơn và giá giả lập trên mạng đường <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, OSRM car. Mỗi xe chạy đúng 10 điểm. Các mốc thời gian không phải các lần chạy độc lập.</footer>
+</main>
+<script>
+const rows=/*DATA*/[]
+const $=id=>document.getElementById(id),fmt=(n,k=2)=>n==null?'—':n.toLocaleString('vi-VN',{maximumFractionDigits:k})
+let n=1000
+function label(r){
+ const name=r.config.replace('warm-','')
+ const labels={pci:'PCI',path:'Path',lci:'LCI',savings:'Savings',christ:'Christofides',gd:'GD',gls:'GLS',sa:'SA',tabu:'Tabu'}
+ return (r.config.startsWith('warm')?'R1 → ':'')+(name.startsWith('py')?'PyVRP · '+name.slice(2):name.split('-').map(k=>labels[k]).join(' + '))
+}
+/*EXPLORER*/
+function render(){
+ initMap()
+ $('size').innerHTML=[200,500,1000].map(x=>'<button class="'+(x===n?'on':'')+'" data-n="'+x+'">'+fmt(x)+' điểm</button>').join('')
+ const t=$('time').value,mode=$('mode').value
+ const subset=rows.filter(r=>r.size===n&&(mode==='all'||r.config.startsWith('warm')===(mode==='warm')))
+ const data=subset.filter(r=>r.budget===30).map(r=>({...r,gap:r['m_'+t+'s']==null?null:(r.baseline-r['m_'+t+'s'])/1000})).sort((a,b)=>(b.gap??-Infinity)-(a.gap??-Infinity))
+ if(!data.length)return
+ const values=data.map(r=>r.gap??0),hi=Math.max(1,...values),lo=Math.min(0,...values),span=hi-lo,zero=-lo/span*100
+ $('summary').textContent='R1 đi '+fmt(data[0].baseline/1000,3)+' km với '+n/10+' xe. Có '+data.filter(r=>r.gap!=null).length+'/'+data.length+' lượt có nghiệm sau '+t+' giây.'
+ $('bars').style.setProperty('--zero',zero+'%')
+ $('bars').innerHTML=data.map(r=>'<div class="bar '+(r.config.includes('py')?'py':'ort')+'"><span>'+label(r)+'</span><div class="track"><i style="left:'+(zero+100*Math.min(0,r.gap)/span)+'%;width:'+100*Math.abs(r.gap)/span+'%"></i></div><span>'+fmt(r.gap)+'</span></div>').join('')
+ const available=subset.filter(r=>r.valid).sort((a,b)=>b.max_route_m-a.max_route_m)
+ $('pick').innerHTML=available.map((r,i)=>'<option value="'+i+'">'+label(r)+' · '+r.budget+' s</option>').join('')
+ $('pick').onchange=()=>{
+    const r=available[+$('pick').value]
+    $('journey').innerHTML=r?'<b>'+fmt(r.max_route_m/1000,3)+' km</b> &nbsp; Kho → '+r.longest_sequence+' → Kho<br><small>'+r.mixed_routes+' trong '+n/10+' xe đi qua nhiều cụm giao.</small>':''
+ }
+ $('pick').onchange()
+ $('results').innerHTML=subset.sort((a,b)=>a.budget-b.budget||(a.total_m??Infinity)-(b.total_m??Infinity)).map(r=>'<tr><td class="'+(r.config.includes('py')?'py':'ort')+'">'+label(r)+'</td><td>'+r.budget+'</td><td>'+fmt(r.wall_s)+'</td><td>'+fmt(r.time_first_s,3)+'</td>'+(r.valid?'<td>'+fmt(r.total_m/1000,3)+'</td><td>'+fmt(r.internal_m/1000,3)+'</td><td>'+r.mixed_routes+'</td><td>'+fmt(r.vnd)+'</td>':'<td colspan="4">Chưa xác nhận tuyến trong hạn</td>')+'</tr>').join('')
+}
+$('size').onclick=e=>{if(e.target.dataset.n){n=Number(e.target.dataset.n);render()}}
+$('mode').onchange=$('time').onchange=render
+render()
+</script></html>

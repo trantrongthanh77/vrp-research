@@ -1,0 +1,1195 @@
+{
+  "city": {
+    "greedy": [
+      {
+        "level": 0,
+        "plan": {
+          "X1": [
+            "D10",
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D02",
+            "D17",
+            "D14",
+            "D08"
+          ],
+          "X3": [
+            "D06",
+            "D05",
+            "D15",
+            "D13",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 49675,
+        "vnd": 548375,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X1": [
+            "D09",
+            "D10",
+            "D04",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 47310,
+        "vnd": 536550,
+        "tried": {
+          "reorder": 368,
+          "reverse": 124
+        },
+        "blocked": {},
+        "changes": [
+          {
+            "action": "reorder",
+            "delta_vnd": -8455,
+            "patch": {
+              "X3": [
+                "D06",
+                "D13",
+                "D05",
+                "D15",
+                "D11"
+              ]
+            }
+          },
+          {
+            "action": "reverse",
+            "delta_vnd": -3150,
+            "patch": {
+              "X2": [
+                "D16",
+                "D03",
+                "D07",
+                "D08",
+                "D14",
+                "D17",
+                "D02"
+              ]
+            }
+          },
+          {
+            "action": "reorder",
+            "delta_vnd": -220,
+            "patch": {
+              "X1": [
+                "D09",
+                "D10",
+                "D04",
+                "D01",
+                "D12",
+                "D18"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 276,
+          "reverse": 93,
+          "move": 750
+        },
+        "blocked": {
+          "move": 516
+        },
+        "changes": [
+          {
+            "action": "move",
+            "delta_vnd": -9315,
+            "patch": {
+              "X1": [
+                "D09",
+                "D04",
+                "D01",
+                "D12",
+                "D18"
+              ],
+              "X3": [
+                "D06",
+                "D13",
+                "D05",
+                "D15",
+                "D10",
+                "D11"
+              ]
+            }
+          },
+          {
+            "action": "reorder",
+            "delta_vnd": -295,
+            "patch": {
+              "X1": [
+                "D04",
+                "D09",
+                "D01",
+                "D12",
+                "D18"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 92,
+          "reverse": 31,
+          "move": 250,
+          "swap": 107
+        },
+        "blocked": {
+          "move": 172,
+          "swap": 46
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 92,
+          "reverse": 31,
+          "move": 250,
+          "swap": 107,
+          "close": 42,
+          "open": 61
+        },
+        "blocked": {
+          "move": 172,
+          "swap": 46,
+          "close": 42
+        },
+        "changes": []
+      }
+    ],
+    "routing": [
+      {
+        "level": 0,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 92,
+          "reverse": 31
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 92,
+          "reverse": 31,
+          "move": 250
+        },
+        "blocked": {
+          "move": 172
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 92,
+          "reverse": 31,
+          "move": 250,
+          "swap": 107
+        },
+        "blocked": {
+          "move": 172,
+          "swap": 46
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X1": [
+            "D04",
+            "D09",
+            "D01",
+            "D12",
+            "D18"
+          ],
+          "X2": [
+            "D16",
+            "D03",
+            "D07",
+            "D08",
+            "D14",
+            "D17",
+            "D02"
+          ],
+          "X3": [
+            "D06",
+            "D13",
+            "D05",
+            "D15",
+            "D10",
+            "D11"
+          ],
+          "X4": []
+        },
+        "meters": 45388,
+        "vnd": 526940,
+        "tried": {
+          "reorder": 92,
+          "reverse": 31,
+          "move": 250,
+          "swap": 107,
+          "close": 42,
+          "open": 61
+        },
+        "blocked": {
+          "move": 172,
+          "swap": 46,
+          "close": 42
+        },
+        "changes": []
+      }
+    ]
+  },
+  "fork": {
+    "greedy": [
+      {
+        "level": 0,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "AR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "AR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "AR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "AR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "AR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "blocked": {
+          "move": 12,
+          "close": 6
+        },
+        "changes": []
+      }
+    ],
+    "routing": [
+      {
+        "level": 0,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "AR",
+            "BR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "AR",
+            "BR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "AR",
+            "BR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "AR",
+            "BR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X": [
+            "BL",
+            "AL"
+          ],
+          "Y": [
+            "AR",
+            "BR"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "blocked": {
+          "move": 12,
+          "close": 6
+        },
+        "changes": []
+      }
+    ],
+    "ward": [
+      {
+        "level": 0,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X": [
+            "BR",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "AL"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 8,
+          "move": 24,
+          "swap": 8
+        },
+        "blocked": {
+          "move": 24
+        },
+        "changes": [
+          {
+            "action": "swap",
+            "delta_vnd": -80000,
+            "patch": {
+              "X": [
+                "BR",
+                "AR"
+              ],
+              "Y": [
+                "BL",
+                "AL"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X": [
+            "BR",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "AL"
+          ]
+        },
+        "meters": 620000,
+        "vnd": 3300000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "blocked": {
+          "move": 12,
+          "close": 6
+        },
+        "changes": []
+      }
+    ]
+  },
+  "shift": {
+    "greedy": [
+      {
+        "level": 0,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "BL"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "BL"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "BL"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "BL"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4
+        },
+        "blocked": {
+          "move": 12,
+          "swap": 4
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BR",
+            "BL"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "blocked": {
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "changes": []
+      }
+    ],
+    "routing": [
+      {
+        "level": 0,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4
+        },
+        "blocked": {
+          "move": 12,
+          "swap": 4
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X": [
+            "AR",
+            "AL"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "blocked": {
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "changes": []
+      }
+    ],
+    "ward": [
+      {
+        "level": 0,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {},
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 1,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4
+        },
+        "blocked": {},
+        "changes": []
+      },
+      {
+        "level": 2,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12
+        },
+        "blocked": {
+          "move": 12
+        },
+        "changes": []
+      },
+      {
+        "level": 3,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4
+        },
+        "blocked": {
+          "move": 12,
+          "swap": 4
+        },
+        "changes": []
+      },
+      {
+        "level": 4,
+        "plan": {
+          "X": [
+            "AL",
+            "AR"
+          ],
+          "Y": [
+            "BL",
+            "BR"
+          ]
+        },
+        "meters": 636000,
+        "vnd": 3380000,
+        "tried": {
+          "reorder": 4,
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "blocked": {
+          "move": 12,
+          "swap": 4,
+          "close": 6
+        },
+        "changes": []
+      }
+    ]
+  }
+}

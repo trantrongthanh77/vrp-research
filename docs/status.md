@@ -1,0 +1,41 @@
+# Trạng thái VRP Playground · 19/12/2026
+
+Đã hoàn thành vòng thử nghiệm đến **R12**. Xem [báo cáo R12](http://127.0.0.1:8767/R12.html) hoặc [bảng tải R11](http://127.0.0.1:8767/R11.html#payload). Chọn S5 rồi bấm “Xem trước và sau khi ghép” để mở lại ví dụ đơn #62.
+
+## Tiếp tục từ R13
+
+Đọc [kế hoạch R13–R18](roadmap.md#kế-hoạch-r13r18). Bước đầu là chấm thời lượng các tuyến R11 và R12 trên S4, S5 trước khi tối ưu lại.
+
+Nhánh chính là `master`. Các thư mục `runs/`, `cache/`, `data/` và `.venv/` chỉ có trên máy chạy nghiên cứu. Nếu mới clone, có thể xem ngay báo cáo HTML đã lưu. Để tính lại cần chuẩn bị dữ liệu đầu vào và môi trường theo [hướng dẫn](reproduce.md).
+
+Chạy từ thư mục gốc để mở báo cáo R8, R10, R11 và R12 trên cổng 8767. [Playground R2](http://127.0.0.1:8766/) chạy riêng bằng `python playground.py`.
+
+~~~powershell
+python -m http.server 8767 --bind 127.0.0.1 --directory docs/experiments
+~~~
+
+## Kết quả và giới hạn
+
+- [R0](experiments/R0.md), [R1](experiments/R1.md), [R2–R7](experiments/R2-R7.md) gồm bộ chấm, OSRM, UI chỉnh tuyến, thử solver và thu phản hồi. Chưa huấn luyện mô hình trên dữ liệu điều phối thật.
+- [R8](experiments/R8.md) so sánh PyVRP và OR-Tools trên 200, 500, 1.000 điểm. Khởi tạo từ R1 rồi cải thiện bằng PyVRP cho tổng km thấp nhất ở ba cỡ. Sáu cụm tách biệt, các xe đầy đúng 10 điểm.
+- [R9](experiments/R9.md) xác nhận lợi thế khởi tạo R1 ở 9/9 bộ ba hợp lệ. Năm mẫu 700 điểm có chồng lấn.
+- [R10](experiments/R10.md) có sáu phân bố, 31/32 lượt hợp lệ. S4 đô thị và S5 hỗn hợp là hai mẫu ưu tiên. Rút ngắn tổng km có thể giảm tỷ lệ khách gần nhất đi cùng xe.
+- [R11](experiments/R11.md) giữ vị trí S4/S5, dùng 500 đơn nguyên vẹn, 48.440 kg và 93.663 L. Mỗi đội có 57 tấn và 114.000 L. Đội hỗn hợp 0,5 / 1 / 2 tấn so với 57 xe 1 tấn. Xếp hạng theo chi phí. Cả 16 lượt trong ngân sách 20 giây có nghiệm được xác nhận. S4 tốt nhất là hỗn hợp PyVRP 43, 44 xe, 26.145.508 ₫. S5 là hỗn hợp PyVRP 42, 46 xe, 38.217.705 ₫.
+- S5 sau khi ghép riêng đơn #62 từ xe 8 sang xe 45 còn 45 xe và 38.144.726 ₫. Xe nhận đổi số thành 44. Đây là bước bổ sung ngoài xếp hạng. Hàng mixed-merge có trong R11-trucks.csv, tách khỏi R11.csv.
+- Đơn, dung tích và giá đều giả lập. Dùng chung OSRM car cho các xe. Chưa có cấm tải, cửa sổ thời gian, ca làm việc, thời gian phục vụ hay xếp hàng ba chiều.
+
+## Tái lập và kiểm tra
+
+Mã chính ở experiments/r11.py, r11_report.py, r11_view.html và r11_package.py. UI dùng chung experiments/r8_explorer.js và r8_explorer.html. Khi sửa phần chung cần kiểm tra cả R8, R10, R11. Đã kiểm tra 61 bài Python, kiểm tra JS và thao tác trình duyệt. Gói runs/VRP-R11.zip đã được giải nén và tái tạo HTML, CSV benchmark và CSV xe giống từng byte.
+
+~~~powershell
+.venv\Scripts\python -m experiments.r11_report
+.venv\Scripts\python -m unittest
+node experiments/r8_check.cjs --r11
+~~~
+
+Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh python -m experiments.r11 ghi đè 16 lượt nên giữ bản gốc khi làm thử nghiệm mới. OSRM 5500 đã dừng. Để lấy hình học chặng mới, chạy python -m vrp.r1.setup serve với Docker và đồ thị R1 đã lưu.
+
+## R12 đã triển khai
+
+[Xem phương pháp](experiments/R12.md). Chạy .venv\Scripts\python -m experiments.r12 để tạo lại runs/r12 và HTML, CSV. Giữ nguyên runs/r11. Cả 16 lượt hợp lệ, 5 lượt giảm chi phí. S4 PyVRP 43 còn 42 xe, 26.004.457 ₫. S5 PyVRP 42 còn 44 xe, 37.975.955 ₫. Hướng tiếp theo là giới hạn giờ làm và đo chuyến dài nhất.

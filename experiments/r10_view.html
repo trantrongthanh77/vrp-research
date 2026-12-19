@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R10 · So sánh cách gom điểm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;font:15px/1.45 "Segoe UI",sans-serif;color:#152f34}
+main{max-width:1260px;margin:auto;padding:22px}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+header{justify-content:space-between;color:#176455;font-weight:700;letter-spacing:1px;font-size:12px}
+h1{font-size:clamp(23px,4vw,34px);margin:9px 0 15px;letter-spacing:-1px}h2{font-size:18px;margin:0}
+button,select{font:600 14px "Segoe UI",sans-serif;cursor:pointer;border-radius:7px;border:1px solid #c3d3d0;background:white;color:inherit;padding:9px 13px}
+button:hover{border-color:#04796b}button:disabled{opacity:.5;cursor:auto}.on{color:#fff;background:#105f51}
+section{margin:12px 0;background:white;border:1px solid #d9e5e2;padding:16px;border-radius:12px}
+p,small{color:#496065}p{margin:9px 0}a{color:#106558}.scroll{overflow:auto}table{font-size:14px;white-space:nowrap;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px;border-bottom:1px solid #dfeae7}td:first-child,th:first-child{text-align:left}tbody tr:first-child{background:#e7f6ef}#cases button{flex:1;white-space:nowrap}input{accent-color:#086754}
+@media(max-width:720px){main{padding:10px}section{padding:10px}#cases button{padding:7px;font-size:13px}}
+</style>
+<main><header>VRP PLAYGROUND &nbsp; / &nbsp; R10 <a href="R8.html">← R8 · Liên tỉnh</a><a href="R11.html">R11 · Tải từng xe →</a></header>
+<h1>Các xe chia nhau địa bàn thế nào?</h1>
+<nav id="cases"></nav><p id="desc"></p>
+<!--EXPLORER-->
+<section><h2>Kết quả từng cấu hình · 15 giây</h2>
+<p>“Cùng xe” là tỷ lệ điểm được giao cùng xe với điểm gần nhất theo chiều đi trên mạng đường. Tỷ lệ cao có thể đi kèm tổng km lớn hơn.</p>
+<div class="scroll"><table><thead><tr><th>Phương án</th><th>Tổng km</th><th>Giữa khách (km)</th><th>Xe dài nhất (km)</th><th>Cùng xe</th><th>Chi phí (₫)</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="missing"></p><small>Kho Thủ Dầu Một · 100 kg và 100 lít mỗi điểm · xe 1 tấn quay về kho · OSRM car. R1 là phương án ban đầu. GD là tìm kiếm tham lam, PCI là chèn song song, GLS là tìm kiếm cục bộ có hướng dẫn. Số sau PyVRP là seed. Địa điểm và chi phí giả lập.</small></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=(v,k=2)=>v.toLocaleString('vi-VN',{maximumFractionDigits:k})
+const cases={
+ S4:['Đô thị','500 điểm trong bán kính 24 km quanh trung tâm TP.HCM.'],
+ S5:['Hỗn hợp','250 điểm đô thị, 150 điểm dọc trục đường chính và 100 điểm rải rác.'],
+ S1:['Sáu cụm','Bộ đối chứng R8 với sáu cụm cách xa nhau.'],
+ S2:['Giao thoa','Bốn vùng bán kính 21 km chồng lấn quanh TP.HCM, Thủ Dầu Một và Biên Hòa.'],
+ S3:['Dọc đường','500 điểm cách trục đường chính được lấy mẫu tối đa 1,2 km theo đường chim bay.'],
+ S6:['Điểm xa','450 điểm đô thị và 50 điểm cách tâm TP.HCM ít nhất 80 km.']
+}
+let scenario='S4',n=500,rows=[]
+function label(r){
+ if(r.config==='R1')return 'R1 gốc'
+ if(r.config==='savings-gd')return 'OR-Tools · Savings + GD'
+ if(r.config==='warm-pci-gls')return 'R1 → OR-Tools · PCI + GLS'
+ return (r.config.startsWith('warm')?'R1 → ':'')+'PyVRP · '+r.config.slice(-2)
+}
+/*EXPLORER*/
+function render(){
+ $('cases').innerHTML=Object.entries(cases).map(([k,v])=>'<button data-case="'+k+'" class="'+(scenario===k?'on':'')+'">'+k+' · '+v[0]+'</button>').join('')
+ rows=archive[scenario].rows
+ $('desc').textContent=cases[scenario][1]+' Khoảng cách trung vị tới điểm gần nhất là '+fmt(rows[0].median_nn_m)+' m.'
+ initMap()
+ $('results').innerHTML=rows.filter(r=>r.valid).sort((a,b)=>a.total_m-b.total_m).map(r=>'<tr><td>'+label(r)+'</td>'+[r.total_m,r.internal_m,r.max_m].map(m=>'<td>'+fmt(m/1000,3)+'</td>').join('')+'<td>'+fmt(r.near_pct)+'%</td><td>'+fmt(r.vnd)+'</td></tr>').join('')
+ const skipped=rows.filter(r=>!r.valid).map(label)
+ $('missing').textContent=skipped.length?'Chưa xác nhận được tuyến trong hạn cho '+skipped.join(', ')+'. Đã loại khỏi bảng và bản đồ.':''
+}
+$('cases').onclick=e=>{if(e.target.dataset.case){scenario=e.target.dataset.case;render()}}
+$('hulls').checked=true
+render()
+</script></html>

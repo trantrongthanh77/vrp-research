@@ -1,0 +1,39 @@
+{
+  "total_kg": 2665,
+  "lower_kg": 665,
+  "possible_subsets": 35169,
+  "states": 227105,
+  "partitions": 6581589,
+  "optimal_partitions": 1,
+  "plan": {
+    "X1": [
+      "D18",
+      "D17",
+      "D14",
+      "D06",
+      "D01"
+    ],
+    "X2": [
+      "D12",
+      "D07",
+      "D02",
+      "D08",
+      "D11",
+      "D16",
+      "D03"
+    ],
+    "X3": [
+      "D09",
+      "D10",
+      "D04",
+      "D15",
+      "D05",
+      "D13"
+    ]
+  },
+  "meters": 36280,
+  "total_vnd": 481400,
+  "four_truck_lower_m": 29476,
+  "four_truck_lower_vnd": 547380,
+  "seconds": 6.468852199999674
+}

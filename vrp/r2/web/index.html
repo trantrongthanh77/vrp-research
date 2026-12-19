@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VRP Playground · Điều phối</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#123e36" />
+            <path
+              d="M9 25V14Q9 10 13 10H23Q27 10 27 14Q27 18 23 18H19Q15 18 15 22Q15 26 19 26H27"
+              fill="none"
+              stroke="#b9f68b"
+              stroke-width="2.7"
+              stroke-linecap="round"
+            />
+            <circle cx="9" cy="26" r="3" fill="white" />
+            <circle cx="27" cy="26" r="3" fill="white" />
+          </svg>
+          VRP <span>Playground</span>
+        </div>
+        <nav>
+          <button id="work" class="here">Điều phối</button
+          ><button id="fleet">Đội xe</button
+          ><button id="blind">Đánh giá ẩn</button
+          ><button id="history">Đã lưu</button>
+        </nav>
+        <div class="spacer"></div>
+        <button id="export" data-icon="download">Xuất CSV</button
+        ><button id="save" class="primary" data-icon="save">
+          Lưu phương án
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <h1>So sánh phương án</h1>
+          <div id="desc"></div>
+        </div>
+        <div class="tools">
+          <select id="case" aria-label="Kịch bản">
+            <option value="city">TP.HCM · 18 đơn</option>
+            <option value="fork">E00 · Hai nhánh</option>
+            <option value="shift">E00 · Đảo tải 50 kg</option></select
+          ><button id="reset" data-icon="reset">Đặt lại</button>
+        </div>
+      </section>
+      <section class="maps">
+        <article>
+          <div class="cap">
+            <b><i>A</i> <span>Ban đầu</span></b
+            ><select id="method" aria-label="Phương án gốc"></select>
+          </div>
+          <div class="metrics" id="left"></div>
+          <div id="map0" class="map"></div>
+        </article>
+        <article>
+          <div class="cap">
+            <b><i>B</i> <span>Đề xuất</span></b
+            ><select id="step" aria-label="Bước cải thiện"></select>
+          </div>
+          <div class="metrics" id="right"></div>
+          <div id="map1" class="map"></div>
+        </article>
+      </section>
+      <div class="legend">
+        <div id="colors"></div>
+        <span id="source"></span>
+      </div>
+      <article id="survey" hidden>
+        <b>Bạn chọn phương án nào?</b>
+        <p class="sub">
+          Hai kết quả cùng bộ đơn, đảo vị trí ngẫu nhiên. Cả hai phương án và
+          lựa chọn được lưu trên máy.
+        </p>
+        <div class="tools">
+          <select id="role" aria-label="Nguồn đánh giá">
+            <option value="builder">Người thử công cụ</option>
+            <option value="dispatcher">Điều phối viên</option>
+            <option value="simulation">Mô phỏng</option>
+          </select>
+          <select id="why" aria-label="Lý do">
+            <option value="unknown">Chưa rõ lý do</option>
+            <option value="cost">Chi phí</option>
+            <option value="preference">Sở thích tuyến</option>
+            <option value="rule">Thiếu quy tắc</option>
+            <option value="data">Sai dữ liệu</option>
+            <option value="speed">Thuận tiện xử lý</option>
+          </select>
+          <button data-vote="A">Chọn A</button
+          ><button data-vote="B">Chọn B</button
+          ><button data-vote="tie">Ngang nhau</button
+          ><button data-vote="unknown">Thiếu thông tin</button>
+        </div>
+      </article>
+      <section class="bottom">
+        <article class="board">
+          <div class="cap">
+            <b>Phân đơn theo xe</b
+            ><button id="undo" data-icon="undo">Hoàn tác</button>
+          </div>
+          <div class="guide">
+            Kéo đơn đến khoảng giữa hai điểm để chèn, hoặc thả lên đơn khác xe
+            để hoán đổi.
+          </div>
+          <div id="lanes"></div>
+        </article>
+        <article class="detail"><div id="detail"></div></article>
+      </section>
+      <details id="trace">
+        <summary>Phân tích từng bước · E20</summary>
+        <div id="steps"></div>
+      </details>
+      <footer>
+        Giao hàng giả lập · Khởi hành 08:00 · Dừng 5 phút mỗi đơn · Thời gian dự
+        kiến, chưa tính kẹt xe.
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="cap">
+        <b id="title"></b><button id="close" aria-label="Đóng">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="notice" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

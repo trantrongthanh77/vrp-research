@@ -1,0 +1,20 @@
+{
+  "depot": "K",
+  "locations": ["K", "A", "B", "C"],
+  "orders": {
+    "a": {"location": "A", "kg": 100, "liters": 50},
+    "b": {"location": "B", "kg": 100, "liters": 50},
+    "c": {"location": "C", "kg": 100, "liters": 50}
+  },
+  "vehicles": {
+    "X": {"max_kg": 300, "max_liters": 150, "closed": false, "fixed_vnd": 10000, "vnd_per_km": 5001}
+  },
+  "meters": {
+    "road": [
+      [0, 300, 400, 900],
+      [100, 0, 500, 900],
+      [800, 1000, 0, 700],
+      [1100, 1100, 600, 0]
+    ]
+  }
+}

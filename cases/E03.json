@@ -1,0 +1,20 @@
+{
+  "depot": "K",
+  "locations": ["K", "S1", "S2"],
+  "orders": {
+    "O1": {"location": "S1", "kg": 100, "liters": 600},
+    "O2": {"location": "S1", "kg": 100, "liters": 600},
+    "O3": {"location": "S2", "kg": 200, "liters": 400}
+  },
+  "vehicles": {
+    "VAN": {"max_kg": 1000, "max_liters": 1000, "closed": true, "fixed_vnd": 100000, "vnd_per_km": 5000},
+    "TRUCK": {"max_kg": 1000, "max_liters": 1000, "closed": true, "fixed_vnd": 200000, "vnd_per_km": 8000}
+  },
+  "meters": {
+    "road": [
+      [0, 10000, 20000],
+      [10000, 0, 12000],
+      [20000, 12000, 0]
+    ]
+  }
+}
