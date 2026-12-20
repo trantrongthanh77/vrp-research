@@ -42,4 +42,4 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 
 ## R13 đã kiểm tra ca làm
 
-[Xem phương pháp](experiments/R13.md). Chạy python -m experiments.r13 ngay sau khi clone, chỉ cần thư viện chuẩn. Với ca 10 giờ, R12 không làm xe nào mới vượt ca. Với ca 8 giờ và 10 phút mỗi điểm, chỉ bước 1 của S5 PyVRP 42 hỗn hợp làm xe 45 vượt ca, 8,15 giờ. Cả 8 phương án R11 trên S5 đã có xe lái quá 8 giờ trước khi gom. S4 PyVRP 43 hỗn hợp sau R12 có ca dài nhất 8,14 giờ ở mức 10 phút mỗi điểm. Chưa giải lại với ca cứng.
+[Xem phương pháp](experiments/R13.md). Chạy python -m experiments.r13 ngay sau khi clone, chỉ cần thư viện chuẩn. Với ca 10 giờ, R12 không làm xe nào mới vượt ca. Với ca 8 giờ và 10 phút mỗi điểm, chỉ bước 1 của S5 PyVRP 42 hỗn hợp làm xe 45 vượt ca, 8,15 giờ. Cả 8 phương án R11 trên S5 đã có xe lái quá 8 giờ trước khi gom. S4 PyVRP 43 hỗn hợp sau R12 có ca dài nhất 8,14 giờ ở mức 10 phút mỗi điểm. Mã giải lại với ca cứng ở experiments/r13_solve.py đã thử trên dữ liệu giả, cần chạy .venv\Scripts\python -m experiments.r13_solve trên máy có runs/r10, khoảng 11 phút.

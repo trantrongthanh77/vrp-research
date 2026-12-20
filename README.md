@@ -98,7 +98,7 @@ python -m unittest -v
 
 The first command runs the small reference cases. Tests that require optional research dependencies may be skipped. For solver experiments, install the [research dependencies](requirements-research.txt) in a virtual environment and follow the [reproduction guide](docs/reproduce.md) and the individual experiment notes.
 
-The repository includes reports and sample data. Full road graphs, distance matrices and raw solver runs are generated locally. Rebuilding the Vietnam routing graph requires Docker and the [R1 setup instructions](docs/experiments/R1.md). R12 also needs the R10 matrices and all 16 original R11 plans.
+The repository includes reports and sample data. Full road graphs, distance matrices and raw solver runs are generated locally. Rebuilding the Vietnam routing graph requires Docker and the [R1 setup instructions](docs/experiments/R1.md). R12 also needs the R10 matrices and all 16 original R11 plans. The R13 shift audit runs from a fresh clone, while the R13 re-solve with hard shift limits needs the R10 matrices.
 
 ## Data and attribution
 
