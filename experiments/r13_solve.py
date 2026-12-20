@@ -5,7 +5,7 @@ R11, now with a service time per stop and a maximum shift per vehicle. Orders
 may be left unserved at a penalty, so every run returns a plan; unserved orders
 are reported next to cost. Needs runs/r10/S4/500.npz and runs/r10/S5/500.npz.
 
-    python -m experiments.r13_solve            # 96 runs, about 11 minutes on 3 cores
+    python -m experiments.r13_solve            # 112 runs, about 13 minutes on 3 cores
     python -m experiments.r13_solve --report   # rebuild the CSV from runs/r13
 """
 
@@ -27,6 +27,17 @@ from experiments.r13 import DOCS, SETTINGS, percentile, timeline
 
 OUT = r11.OUT.parent / "r13"
 PENALTY = 5_000_000  # ₫ per unserved order, above the cost of any single R11 trip
+NO_LIMIT = 10**9  # seconds; the paired baseline without service time or shift limit
+# (0, None) reruns R11 on the same machine so that cost changes are paired.
+SOLVE_SETTINGS = [(0, None), *SETTINGS]
+
+
+def label(minutes, hours):
+    return f"{minutes}m-{hours}h" if hours else f"{minutes}m-none"
+
+
+def seconds(minutes, hours):
+    return minutes * 60, hours * 3600 if hours else NO_LIMIT
 
 
 def digest(p, m, s, jobs, counts, service, limit):
@@ -188,7 +199,7 @@ def run(task):
     with np.load(Path(home) / name / "500.npz") as f:
         p, m, s = f["points"], f["meters"], f["seconds"]
     jobs, counts = r11.demands(), r11.FLEETS[fleet]
-    service, limit = minutes * 60, hours * 3600
+    service, limit = seconds(minutes, hours)
     trips, cost, history, wall = solve(m, s, jobs, counts, cfg, service, limit, budget)
     valid = False
     if trips:
@@ -210,7 +221,7 @@ def run(task):
         wall=wall,
         budget=budget,
     )
-    key = f"{name}-{fleet}-{cfg}-{minutes}m-{hours}h"
+    key = f"{name}-{fleet}-{cfg}-{label(minutes, hours)}"
     (Path(out) / f"{key}.json").write_text(json.dumps(row))
     return key, valid, len(trips), cost
 
@@ -222,16 +233,18 @@ def baseline():
 
 def report(home=r11.HOME, out=OUT, target=DOCS / "R13-solve.csv"):
     """Re-check every saved run and write R13-solve.csv."""
-    rows, base, jobs = [], baseline(), r11.demands()
+    rows, base, jobs, local = [], baseline(), r11.demands(), {}
     for name in ("S4", "S5"):
         with np.load(Path(home) / name / "500.npz") as f:
             p, m, s = f["points"], f["meters"], f["seconds"]
         for fleet, counts in r11.FLEETS.items():
             for cfg in r11.CONFIGS:
-                for minutes, hours in SETTINGS:
-                    service, limit = minutes * 60, hours * 3600
-                    file = Path(out) / f"{name}-{fleet}-{cfg}-{minutes}m-{hours}h.json"
-                    row = dict(scenario=name, fleet=fleet, config=cfg, service_min=minutes, shift_h=hours)
+                for minutes, hours in SOLVE_SETTINGS:
+                    service, limit = seconds(minutes, hours)
+                    file = Path(out) / f"{name}-{fleet}-{cfg}-{label(minutes, hours)}.json"
+                    row = dict(
+                        scenario=name, fleet=fleet, config=cfg, service_min=minutes, shift_h=hours or "none"
+                    )
                     if not file.exists():
                         rows.append(dict(row, status="missing"))
                         continue
@@ -246,6 +259,9 @@ def report(home=r11.HOME, out=OUT, target=DOCS / "R13-solve.csv"):
                     if vnd + PENALTY * len(unserved) != raw["price"]:
                         raise ValueError(f"{file.name} cost differs")
                     ref = base[(name, f"{fleet}-{cfg}")]
+                    if hours is None:
+                        local[(name, fleet, cfg)] = vnd
+                    paired = local.get((name, fleet, cfg))
                     shifts = [t["shift"] for t in stats]
                     rows.append(
                         dict(
@@ -255,6 +271,8 @@ def report(home=r11.HOME, out=OUT, target=DOCS / "R13-solve.csv"):
                             vnd=vnd,
                             r11_vnd=ref,
                             increase_pct=round(100 * (vnd - ref) / ref, 2),
+                            baseline_vnd=paired,
+                            paired_pct=round(100 * (vnd - paired) / paired, 2) if paired else None,
                             used=len(stats),
                             unserved=len(unserved),
                             unreachable=len(unreachable(s, service, limit)),
@@ -279,16 +297,22 @@ def main():
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--csv", default=str(DOCS / "R13-solve.csv"))
     parser.add_argument("--report", action="store_true", help="only rebuild the CSV")
+    parser.add_argument("--skip-existing", action="store_true", help="keep runs already in --out")
     args = parser.parse_args()
     Path(args.out).mkdir(parents=True, exist_ok=True)
     if not args.report:
         tasks = [
             (n, f, c, svc, h, args.seconds, args.home, args.out)
-            for svc, h in SETTINGS
+            for svc, h in SOLVE_SETTINGS
             for f in r11.FLEETS
             for c in r11.CONFIGS
             for n in ("S4", "S5")
         ]
+        if args.skip_existing:
+            tasks = [
+                t for t in tasks
+                if not (Path(args.out) / f"{t[0]}-{t[1]}-{t[2]}-{label(t[3], t[4])}.json").exists()
+            ]
         with ProcessPoolExecutor(args.workers) as pool:
             for r in pool.map(run, tasks):
                 print(r, flush=True)

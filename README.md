@@ -49,7 +49,7 @@ The solver ran for 20 seconds per configuration. Post-processing took another 7�
 
 | Track | Question | Next experiment |
 | --- | --- | --- |
-| Applied optimization | Do cheaper plans still fit within a working day? | [R13](docs/experiments/R13.md) replayed R11 and R12 with service times and shift limits. Next, re-solve with hard shift limits and add delivery windows. |
+| Applied optimization | Do cheaper plans still fit within a working day? | [R13](docs/experiments/R13.md) replayed R11 and R12 with service times and shift limits, then re-solved with hard shifts. Next, add delivery windows. |
 | Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | Freeze the evaluator, generate candidate operators on development instances, and compare them on held-out instances under equal runtime budgets. Record generation costs and failed attempts. |
 | External benchmarks | Do improvements transfer to standard problems with time windows? | Validate the scoring rules on public test instances and publish a reproducible solver baseline before attempting a competition submission. |
 
@@ -87,7 +87,7 @@ Now increase A-L to 550 kg and reduce A-R to 450 kg. The left branch totals 1,05
 | [R10](docs/experiments/R10.md) | Six spatial distributions | [Dashboard](docs/experiments/R10.html) |
 | [R11](docs/experiments/R11.md) | Mixed fleets, payload and volume | [Dashboard](docs/experiments/R11.html) · [Vehicle loads](docs/experiments/R11-trucks.csv) |
 | [R12](docs/experiments/R12.md) | Multi-order route elimination | [Dashboard](docs/experiments/R12.html) · [Results](docs/experiments/R12.csv) |
-| [R13](docs/experiments/R13.md) | Shift feasibility audit of R11 and R12 plans | [Summary](docs/experiments/R13.csv) · [Vehicles](docs/experiments/R13-trucks.csv) · [R12 moves](docs/experiments/R13-moves.csv) |
+| [R13](docs/experiments/R13.md) | Shift limits: audit of R11 and R12 plans, then re-solve with hard shifts | [Audit](docs/experiments/R13.csv) · [Vehicles](docs/experiments/R13-trucks.csv) · [R12 moves](docs/experiments/R13-moves.csv) · [Re-solve](docs/experiments/R13-solve.csv) |
 
 ## Running the checks
 

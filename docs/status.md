@@ -4,7 +4,7 @@
 
 ## Tiếp tục R13
 
-Xem [ba hướng nghiên cứu](roadmap.md#three-tracks) và [kế hoạch R13–R18](roadmap.md#a-applied-optimization). Đã chấm thời lượng các tuyến R11 và R12 trên S4, S5, xem [R13](experiments/R13.md). Bước tiếp theo là giải lại với giới hạn ca cứng bằng ma trận runs/r10, rồi thêm cửa sổ giờ giao.
+Xem [ba hướng nghiên cứu](roadmap.md#three-tracks) và [kế hoạch R13–R18](roadmap.md#a-applied-optimization). Đã chấm thời lượng các tuyến R11 và R12 trên S4, S5, xem [R13](experiments/R13.md). Đã giải lại với giới hạn ca cứng. Bước tiếp theo là lặp nhiều seed, so sánh cùng thời gian với R12, rồi thêm cửa sổ giờ giao.
 
 Nhánh chính là `master`. Các thư mục `runs/`, `cache/`, `data/` và `.venv/` chỉ có trên máy chạy nghiên cứu. Nếu mới clone, có thể xem ngay báo cáo HTML đã lưu. Để tính lại cần chuẩn bị dữ liệu đầu vào và môi trường theo [hướng dẫn](reproduce.md).
 
@@ -42,4 +42,4 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 
 ## R13 đã kiểm tra ca làm
 
-[Xem phương pháp](experiments/R13.md). Chạy python -m experiments.r13 ngay sau khi clone, chỉ cần thư viện chuẩn. Với ca 10 giờ, R12 không làm xe nào mới vượt ca. Với ca 8 giờ và 10 phút mỗi điểm, chỉ bước 1 của S5 PyVRP 42 hỗn hợp làm xe 45 vượt ca, 8,15 giờ. Cả 8 phương án R11 trên S5 đã có xe lái quá 8 giờ trước khi gom. S4 PyVRP 43 hỗn hợp sau R12 có ca dài nhất 8,14 giờ ở mức 10 phút mỗi điểm. Mã giải lại với ca cứng ở experiments/r13_solve.py đã thử trên dữ liệu giả, cần chạy .venv\Scripts\python -m experiments.r13_solve trên máy có runs/r10, khoảng 11 phút.
+[Xem phương pháp](experiments/R13.md). Chạy python -m experiments.r13 ngay sau khi clone, chỉ cần thư viện chuẩn. Với ca 10 giờ, R12 không làm xe nào mới vượt ca. Với ca 8 giờ và 10 phút mỗi điểm, chỉ bước 1 của S5 PyVRP 42 hỗn hợp làm xe 45 vượt ca, 8,15 giờ. Cả 8 phương án R11 trên S5 đã có xe lái quá 8 giờ trước khi gom. S4 PyVRP 43 hỗn hợp sau R12 có ca dài nhất 8,14 giờ ở mức 10 phút mỗi điểm. Giải lại với ca cứng (experiments/r13_solve.py, 112 lượt, [R13-solve.csv](experiments/R13-solve.csv)) giao đủ 500 đơn ở mọi lượt. S4 gần như không tốn thêm. S5 với ca 8 giờ tốn thêm 1,8% / 2,7% / 5,7% ở 5 / 10 / 15 phút mỗi điểm, so với lượt không có ca trên cùng máy. Lượt không có ca trên máy đám mây rẻ hơn R11 công bố tới 2,5%, nên chỉ so trong cùng máy.

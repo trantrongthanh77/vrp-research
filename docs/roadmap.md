@@ -18,7 +18,7 @@ These percentages guide research effort. Each comparison has its own fixed compu
 
 ## Evidence so far
 
-The repository contains results through R12 and the first part of R13, the shift audit. All milestones below that extend this work are proposals. The [original plan](https://github.com/trantrongthanh77/vrp-research/blob/df7f48e12e2476b9ecefab2c5291c4eca6aa1f09/docs/roadmap.md) preserves the detailed E-series experiment designs in Vietnamese.
+The repository contains results through R12 and R13 without delivery windows. All milestones below that extend this work are proposals. The [original plan](https://github.com/trantrongthanh77/vrp-research/blob/df7f48e12e2476b9ecefab2c5291c4eca6aa1f09/docs/roadmap.md) preserves the detailed E-series experiment designs in Vietnamese.
 
 | Work | Evidence available | Remaining uncertainty |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ The repository contains results through R12 and the first part of R13, the shift
 | [R8](experiments/R8.md) · [R9](experiments/R9.md) | Solver and initialization comparisons on 200–1,000 stops | Several samples overlap. How well do warm starts transfer? |
 | [R10](experiments/R10.md) · [R11](experiments/R11.md) | Six spatial patterns, followed by mixed fleets and two capacity dimensions on S4 and S5 | The two scenarios share one synthetic demand sample. |
 | [R12](experiments/R12.md) | Route elimination lowered cost in 5 of 8 mixed-fleet plans and 0 of 8 single-type plans. | Would extra solver time alone achieve the same savings? Would every trip fit a shift? |
-| [R13](experiments/R13.md) | With 10-hour shifts, R12 made no vehicle newly overlong. With 8-hour shifts, one R12 move on S5 did. Every S5 plan from R11 already had a vehicle driving more than 8 hours. | How much does cost rise when the solver must respect shifts? How do delivery windows change this? |
+| [R13](experiments/R13.md) | With 10-hour shifts, R12 made no vehicle newly overlong. With 8-hour shifts, one R12 move on S5 did. Every S5 plan from R11 already had a vehicle driving more than 8 hours. Re-solving with hard shifts served all orders; on S5 an 8-hour shift raised the best cost by 1.8–5.7%, while S4 barely changed. | Single 20-second runs vary by 1–2%. How do delivery windows change this, and does extra solver time beat R12? |
 
 R12 was hand-designed. Its [16 runs](experiments/R12.csv) are useful regression cases. Because their outcomes are already public, reserve fresh instances for claims about generalization.
 
