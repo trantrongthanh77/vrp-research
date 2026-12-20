@@ -1,10 +1,10 @@
-# Trạng thái VRP Playground · 19/12/2026
+# Trạng thái VRP Playground · 20/12/2026
 
 Đã hoàn thành vòng thử nghiệm đến **R12**. Xem [báo cáo R12](http://127.0.0.1:8767/R12.html) hoặc [bảng tải R11](http://127.0.0.1:8767/R11.html#payload). Chọn S5 rồi bấm “Xem trước và sau khi ghép” để mở lại ví dụ đơn #62.
 
-## Tiếp tục từ R13
+## Tiếp tục R13
 
-Xem [ba hướng nghiên cứu](roadmap.md#three-tracks) và [kế hoạch R13–R18](roadmap.md#a-applied-optimization). Bước đầu là chấm thời lượng các tuyến R11 và R12 trên S4, S5 trước khi tối ưu lại.
+Xem [ba hướng nghiên cứu](roadmap.md#three-tracks) và [kế hoạch R13–R18](roadmap.md#a-applied-optimization). Đã chấm thời lượng các tuyến R11 và R12 trên S4, S5, xem [R13](experiments/R13.md). Bước tiếp theo là giải lại với giới hạn ca cứng bằng ma trận runs/r10, rồi thêm cửa sổ giờ giao.
 
 Nhánh chính là `master`. Các thư mục `runs/`, `cache/`, `data/` và `.venv/` chỉ có trên máy chạy nghiên cứu. Nếu mới clone, có thể xem ngay báo cáo HTML đã lưu. Để tính lại cần chuẩn bị dữ liệu đầu vào và môi trường theo [hướng dẫn](reproduce.md).
 
@@ -39,3 +39,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## R12 đã triển khai
 
 [Xem phương pháp](experiments/R12.md). Chạy .venv\Scripts\python -m experiments.r12 để tạo lại runs/r12 và HTML, CSV. Giữ nguyên runs/r11. Cả 16 lượt hợp lệ, 5 lượt giảm chi phí. S4 PyVRP 43 còn 42 xe, 26.004.457 ₫. S5 PyVRP 42 còn 44 xe, 37.975.955 ₫. Hướng tiếp theo là giới hạn giờ làm và đo chuyến dài nhất.
+
+## R13 đã kiểm tra ca làm
+
+[Xem phương pháp](experiments/R13.md). Chạy python -m experiments.r13 ngay sau khi clone, chỉ cần thư viện chuẩn. Với ca 10 giờ, R12 không làm xe nào mới vượt ca. Với ca 8 giờ và 10 phút mỗi điểm, chỉ bước 1 của S5 PyVRP 42 hỗn hợp làm xe 45 vượt ca, 8,15 giờ. Cả 8 phương án R11 trên S5 đã có xe lái quá 8 giờ trước khi gom. S4 PyVRP 43 hỗn hợp sau R12 có ca dài nhất 8,14 giờ ở mức 10 phút mỗi điểm. Chưa giải lại với ca cứng.
