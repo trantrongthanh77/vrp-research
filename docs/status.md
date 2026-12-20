@@ -55,3 +55,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 [B1 chạy thử](experiments/B1-dry.md): 11 luật (8 luật mới do Claude viết thay mô hình) qua quy trình phát triển, kiểm định, thử cuối. Không luật nào hơn luật mốc trên tập kiểm định. Cho PyVRP thêm 1 vòng lặp, cùng cỡ thời gian với luật, giảm 1,27% so với 0,39% của luật. Đề xuất chuyển B1 sang luật dựng phương án ban đầu cho solver, so cùng tổng thời gian.
 
 [C0](experiments/C0.md): có bộ đọc định dạng Solomon, bộ chấm có cửa sổ giờ và mốc PyVRP. Chưa có tệp bộ thử vì máy đám mây không vào được trang gốc. Cần tải trên máy chạy nghiên cứu rồi chạy `python -m experiments.c0 manifest` và `solve`.
+
+## B1 khởi tạo
+
+[B1 khởi tạo](experiments/B1-warm.md): 6 luật dựng phương án ban đầu cho PyVRP, cùng tổng thời gian. Savings được chọn và thắng PyVRP tự khởi tạo ở 11/12 lượt thử cuối. Trên bài R11 đầy đủ với 20 giây: rẻ hơn 1,03% (S4) và 0,70% (S5). Bước tiếp theo là đóng gói bộ thử khởi tạo với savings làm mốc, rồi mới gọi mô hình.
