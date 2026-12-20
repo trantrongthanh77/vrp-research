@@ -41,7 +41,7 @@ The table shows the lowest-cost plan found for each scenario and its original so
 
 Across all 16 starting plans, cost fell in **5 of 8 mixed-fleet runs** and **0 of 8 single-type runs**. On S5, the best plan redistributed 13 orders from one vehicle across eight others, then removed a second trip.
 
-The solver ran for 20 seconds per configuration. Post-processing took another 7–159 ms. A comparison against giving the solver that extra time remains open. The two scenarios share one synthetic demand sample. Neither includes driver shifts, service times or truck access restrictions.
+The solver ran for 20 seconds per configuration. Post-processing took another 7–159 ms. A [ten-seed rerun](docs/experiments/R12-seeds.md) shows the gain depends on a weak starting plan: on stronger 20-second plans from a faster machine, route elimination removed no trip in 40 of 40 runs, and a few more seconds of solver time saved more than R12. The two scenarios share one synthetic demand sample. Neither includes driver shifts, service times or truck access restrictions.
 
 [All 16 results](docs/experiments/R12.csv) · [Route elimination code](experiments/r12.py) · [Validation code](experiments/r11.py) · [Experiment notes](docs/experiments/R12.md)
 
@@ -50,7 +50,7 @@ The solver ran for 20 seconds per configuration. Post-processing took another 7�
 | Track | Question | Next experiment |
 | --- | --- | --- |
 | Applied optimization | Do cheaper plans still fit within a working day? | [R13](docs/experiments/R13.md) replayed R11 and R12 with service times and shift limits, then re-solved with hard shifts. Next, add delivery windows. |
-| Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | Freeze the evaluator, generate candidate operators on development instances, and compare them on held-out instances under equal runtime budgets. Record generation costs and failed attempts. |
+| Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | [B0](docs/experiments/B0.md) froze a first evaluator: 45 starting plans split by family and day, an independent validator and an isolated runner for insertion rules. Next, B1 asks a model for rules and compares them with R12 and extra solver time. |
 | External benchmarks | Do improvements transfer to standard problems with time windows? | Validate the scoring rules on public test instances and publish a reproducible solver baseline before attempting a competition submission. |
 
 The [research roadmap](docs/roadmap.md) connects [applied optimization](docs/roadmap.md#a-applied-optimization), [automated algorithm discovery](docs/roadmap.md#b-automated-algorithm-discovery) and [external benchmarks](docs/roadmap.md#c-external-benchmarks). Start with the [first research cycle](docs/roadmap.md#first-research-cycle).
@@ -88,6 +88,8 @@ Now increase A-L to 550 kg and reduce A-R to 450 kg. The left branch totals 1,05
 | [R11](docs/experiments/R11.md) | Mixed fleets, payload and volume | [Dashboard](docs/experiments/R11.html) · [Vehicle loads](docs/experiments/R11-trucks.csv) |
 | [R12](docs/experiments/R12.md) | Multi-order route elimination | [Dashboard](docs/experiments/R12.html) · [Results](docs/experiments/R12.csv) |
 | [R13](docs/experiments/R13.md) | Shift limits: audit of R11 and R12 plans, then re-solve with hard shifts | [Audit](docs/experiments/R13.csv) · [Vehicles](docs/experiments/R13-trucks.csv) · [R12 moves](docs/experiments/R13-moves.csv) · [Re-solve](docs/experiments/R13-solve.csv) |
+| [R12 seeds](docs/experiments/R12-seeds.md) | Is the R12 gain larger than run-to-run noise? Ten seeds, solver budgets from 2 to 40 seconds | [Runs](docs/experiments/R12-seeds.csv) · [Summary](docs/experiments/R12-seeds-summary.csv) · [20 s + R12 vs 40 s](docs/experiments/R12-seeds-time.csv) |
+| [B0](docs/experiments/B0.md) | Reproducible benchmark for generated heuristics: fixture, validator, pluggable insertion rule, isolated runner | [Fixture](cases/b0) · [Smoke run](docs/experiments/B0.csv) |
 
 ## Running the checks
 

@@ -43,3 +43,9 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## R13 đã kiểm tra ca làm
 
 [Xem phương pháp](experiments/R13.md). Chạy python -m experiments.r13 ngay sau khi clone, chỉ cần thư viện chuẩn. Với ca 10 giờ, R12 không làm xe nào mới vượt ca. Với ca 8 giờ và 10 phút mỗi điểm, chỉ bước 1 của S5 PyVRP 42 hỗn hợp làm xe 45 vượt ca, 8,15 giờ. Cả 8 phương án R11 trên S5 đã có xe lái quá 8 giờ trước khi gom. S4 PyVRP 43 hỗn hợp sau R12 có ca dài nhất 8,14 giờ ở mức 10 phút mỗi điểm. Giải lại với ca cứng (experiments/r13_solve.py, 112 lượt, [R13-solve.csv](experiments/R13-solve.csv)) giao đủ 500 đơn ở mọi lượt. S4 gần như không tốn thêm. S5 với ca 8 giờ tốn thêm 1,8% / 2,7% / 5,7% ở 5 / 10 / 15 phút mỗi điểm, so với lượt không có ca trên cùng máy. Lượt không có ca trên máy đám mây rẻ hơn R11 công bố tới 2,5%, nên chỉ so trong cùng máy.
+
+## R12 lặp seed và B0
+
+[R12 lặp seed](experiments/R12-seeds.md): 120 lượt PyVRP, seed 42–51, ngân sách 2–40 giây. Trên máy đám mây, R12 không bỏ được chuyến nào ở mọi phương án 20 giây. Trên phương án 2 giây, R12 giảm trung bình 0,36–0,39%, có thật nhưng nhỏ hơn chênh lệch giữa seed, và thua việc cho solver thêm 3 giây.
+
+[B0](experiments/B0.md): bộ thử cases/b0 gồm 15 bài 80 đơn, 45 phương án xuất phát, chia phát triển, kiểm định, thử cuối theo họ và ngày. Chạy `python -m experiments.b0 check` sau khi clone, chỉ cần thư viện chuẩn. Luật đề xuất là tệp Python có `rank(f)`, chấm bằng `python -m experiments.b0 score`. Bước tiếp theo là B1: gọi mô hình để sinh luật, cần khoá API và cô lập ở mức hệ điều hành.
