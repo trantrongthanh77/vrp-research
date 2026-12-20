@@ -49,3 +49,9 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 [R12 lặp seed](experiments/R12-seeds.md): 120 lượt PyVRP, seed 42–51, ngân sách 2–40 giây. Trên máy đám mây, R12 không bỏ được chuyến nào ở mọi phương án 20 giây. Trên phương án 2 giây, R12 giảm trung bình 0,36–0,39%, có thật nhưng nhỏ hơn chênh lệch giữa seed, và thua việc cho solver thêm 3 giây.
 
 [B0](experiments/B0.md): bộ thử cases/b0 gồm 15 bài 80 đơn, 45 phương án xuất phát, chia phát triển, kiểm định, thử cuối theo họ và ngày. Chạy `python -m experiments.b0 check` sau khi clone, chỉ cần thư viện chuẩn. Luật đề xuất là tệp Python có `rank(f)`, chấm bằng `python -m experiments.b0 score`. Bước tiếp theo là B1: gọi mô hình để sinh luật, cần khoá API và cô lập ở mức hệ điều hành.
+
+## B1 chạy thử và C0
+
+[B1 chạy thử](experiments/B1-dry.md): 11 luật (8 luật mới do Claude viết thay mô hình) qua quy trình phát triển, kiểm định, thử cuối. Không luật nào hơn luật mốc trên tập kiểm định. Cho PyVRP thêm 1 vòng lặp, cùng cỡ thời gian với luật, giảm 1,27% so với 0,39% của luật. Đề xuất chuyển B1 sang luật dựng phương án ban đầu cho solver, so cùng tổng thời gian.
+
+[C0](experiments/C0.md): có bộ đọc định dạng Solomon, bộ chấm có cửa sổ giờ và mốc PyVRP. Chưa có tệp bộ thử vì máy đám mây không vào được trang gốc. Cần tải trên máy chạy nghiên cứu rồi chạy `python -m experiments.c0 manifest` và `solve`.

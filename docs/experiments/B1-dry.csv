@@ -1,0 +1,17 @@
+rule,split,instances,ok,failed,improved,mean_saved_pct,seconds
+best_fit,dev,27,27,0,7,0.5031,1.17
+cheap_vehicle,dev,27,17,10,1,0.0528,1.07
+cheapest,dev,27,27,0,7,0.5031,1.18
+detour_ratio,dev,27,27,0,7,0.5031,1.16
+diverse,dev,27,27,0,7,0.5079,1.25
+few_stops,dev,27,27,0,7,0.5031,1.2
+fill_big,dev,27,27,0,7,0.5031,1.27
+fixed_share,dev,27,27,0,7,0.5031,1.15
+shift_reserve,dev,27,27,0,7,0.511,1.2
+slack_ratio,dev,27,27,0,7,0.5031,1.25
+time_cost,dev,27,27,0,7,0.5031,1.19
+best_fit,val,9,9,0,1,0.4405,0.45
+cheapest,val,9,9,0,1,0.4405,0.44
+diverse,val,9,9,0,1,0.4405,0.46
+shift_reserve,val,9,9,0,1,0.4405,0.43
+cheapest,test,9,9,0,0,0.0,0.37

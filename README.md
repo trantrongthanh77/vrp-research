@@ -50,7 +50,7 @@ The solver ran for 20 seconds per configuration. Post-processing took another 7�
 | Track | Question | Next experiment |
 | --- | --- | --- |
 | Applied optimization | Do cheaper plans still fit within a working day? | [R13](docs/experiments/R13.md) replayed R11 and R12 with service times and shift limits, then re-solved with hard shifts. Next, add delivery windows. |
-| Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | [B0](docs/experiments/B0.md) froze a first evaluator: 45 starting plans split by family and day, an independent validator and an isolated runner for insertion rules. Next, B1 asks a model for rules and compares them with R12 and extra solver time. |
+| Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | [B0](docs/experiments/B0.md) froze a first evaluator: 45 starting plans split by family and day, an independent validator and an isolated runner for insertion rules. A [B1 dry run](docs/experiments/B1-dry.md) found no rule that beat the baseline on validation, and one extra solver iteration beat every rule. Next, test generated rules where the solver is weak, such as initial plans under equal total time. |
 | External benchmarks | Do improvements transfer to standard problems with time windows? | Validate the scoring rules on public test instances and publish a reproducible solver baseline before attempting a competition submission. |
 
 The [research roadmap](docs/roadmap.md) connects [applied optimization](docs/roadmap.md#a-applied-optimization), [automated algorithm discovery](docs/roadmap.md#b-automated-algorithm-discovery) and [external benchmarks](docs/roadmap.md#c-external-benchmarks). Start with the [first research cycle](docs/roadmap.md#first-research-cycle).
@@ -90,6 +90,8 @@ Now increase A-L to 550 kg and reduce A-R to 450 kg. The left branch totals 1,05
 | [R13](docs/experiments/R13.md) | Shift limits: audit of R11 and R12 plans, then re-solve with hard shifts | [Audit](docs/experiments/R13.csv) · [Vehicles](docs/experiments/R13-trucks.csv) · [R12 moves](docs/experiments/R13-moves.csv) · [Re-solve](docs/experiments/R13-solve.csv) |
 | [R12 seeds](docs/experiments/R12-seeds.md) | Is the R12 gain larger than run-to-run noise? Ten seeds, solver budgets from 2 to 40 seconds | [Runs](docs/experiments/R12-seeds.csv) · [Summary](docs/experiments/R12-seeds-summary.csv) · [20 s + R12 vs 40 s](docs/experiments/R12-seeds-time.csv) |
 | [B0](docs/experiments/B0.md) | Reproducible benchmark for generated heuristics: fixture, validator, pluggable insertion rule, isolated runner | [Fixture](cases/b0) · [Smoke run](docs/experiments/B0.csv) |
+| [B1 dry run](docs/experiments/B1-dry.md) | Ten candidate insertion rules through the B0 protocol, against equal extra solver time | [Scores](docs/experiments/B1-dry.csv) · [Solver arm](docs/experiments/B1-dry-solver.csv) · [Beam width](docs/experiments/B1-dry-width.csv) |
+| [C0](docs/experiments/C0.md) | Solomon-format VRPTW reader, independent checker and PyVRP baseline; instance files not yet downloaded | [Tests](tests/test_c0.py) |
 
 ## Running the checks
 
