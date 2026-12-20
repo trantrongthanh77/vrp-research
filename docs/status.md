@@ -59,3 +59,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## B1 khởi tạo
 
 [B1 khởi tạo](experiments/B1-warm.md): 6 luật dựng phương án ban đầu cho PyVRP, cùng tổng thời gian. Savings được chọn và thắng PyVRP tự khởi tạo ở 11/12 lượt thử cuối. Trên bài R11 đầy đủ với 20 giây: rẻ hơn 1,03% (S4) và 0,70% (S5). Bước tiếp theo là đóng gói bộ thử khởi tạo với savings làm mốc, rồi mới gọi mô hình.
+
+## W0
+
+[W0](experiments/W0.md): bộ thử khởi tạo với savings làm mốc, ngày mới 6–10, toạ độ thật. Luật money_oropt (savings theo tiền rồi or-opt) thắng savings ở 10/12 lượt thử cuối và 16/20 cặp trên R11 ở 20 giây, lợi 0,2–0,7%. Với ca 8 giờ, khởi tạo vẫn giúp S4 nhưng gần như không giúp S5. Bước tiếp theo là gọi mô hình thật trên W0, với ngày thử cuối mới.
