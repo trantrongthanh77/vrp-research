@@ -93,6 +93,8 @@ Now increase A-L to 550 kg and reduce A-R to 450 kg. The left branch totals 1,05
 | [B1 dry run](docs/experiments/B1-dry.md) | Ten candidate insertion rules through the B0 protocol, against equal extra solver time | [Scores](docs/experiments/B1-dry.csv) · [Solver arm](docs/experiments/B1-dry-solver.csv) · [Beam width](docs/experiments/B1-dry-width.csv) |
 | [B1 warm start](docs/experiments/B1-warm.md) | Initial-plan constructors for PyVRP at equal total time, dev/val/test protocol, then the full R11 instances | [Summary](docs/experiments/B1-warm.csv) · [R11 transfer](docs/experiments/B1-warm-r11.csv) |
 | [W0](docs/experiments/W0.md) | Warm-start benchmark with savings as the baseline: fresh days, real coordinates, R11 transfer with and without R13 shifts | [Selection](docs/experiments/W0.csv) · [R11](docs/experiments/W0-r11.csv) · [R11 with shifts](docs/experiments/W0-shift.csv) |
+| [W1](docs/experiments/W1.md) | Shift-aware constructors for S5 with the R13 8-hour shift | [Selection](docs/experiments/W1.csv) · [Intervals](docs/experiments/W1-ci.csv) |
+| [Review guide](docs/review-2026-12-20.md) | What each of the 20 December branches changed, and which results are solid | |
 | [C0](docs/experiments/C0.md) | Solomon-format VRPTW reader, independent checker and PyVRP baseline; instance files not yet downloaded | [Tests](tests/test_c0.py) |
 
 ## Running the checks

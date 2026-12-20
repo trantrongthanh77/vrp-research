@@ -1,0 +1,13 @@
+split,method,versus,budget,runs,failed,wins,losses,mean_pct,min_pct,max_pct,build_s_max,family
+r11-shift,money_oropt,cold,5,10,0,10,0,3.708,2.4731,4.9007,0.357,S4
+r11-shift,money_oropt,savings,5,10,0,6,4,0.239,-0.5673,0.793,0.357,S4
+r11-shift,money_oropt,cold,20,10,0,10,0,1.862,0.5239,2.9534,0.362,S4
+r11-shift,money_oropt,savings,20,10,0,7,3,0.076,-1.3018,0.9038,0.362,S4
+r11-shift,savings,cold,5,10,0,10,0,3.477,2.0683,4.3213,0.243,S4
+r11-shift,savings,cold,20,10,0,10,0,1.786,0.828,2.6698,0.23,S4
+r11-shift,money_oropt,cold,5,10,0,10,0,0.872,0.0644,1.7522,0.341,S5
+r11-shift,money_oropt,savings,5,10,0,6,4,0.525,-0.6113,1.9983,0.341,S5
+r11-shift,money_oropt,cold,20,10,0,6,4,0.397,-0.8806,1.3851,0.314,S5
+r11-shift,money_oropt,savings,20,10,0,8,2,0.419,-0.2349,1.2268,0.314,S5
+r11-shift,savings,cold,5,10,0,6,4,0.345,-0.2512,1.098,0.222,S5
+r11-shift,savings,cold,20,10,0,6,4,-0.023,-1.8185,1.1014,0.235,S5

@@ -63,3 +63,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## W0
 
 [W0](experiments/W0.md): bộ thử khởi tạo với savings làm mốc, ngày mới 6–10, toạ độ thật. Luật money_oropt (savings theo tiền rồi or-opt) thắng savings ở 10/12 lượt thử cuối và 16/20 cặp trên R11 ở 20 giây, lợi 0,2–0,7%. Với ca 8 giờ, khởi tạo vẫn giúp S4 nhưng gần như không giúp S5. Bước tiếp theo là gọi mô hình thật trên W0, với ngày thử cuối mới.
+
+## W1 và hướng dẫn review
+
+[W1](experiments/W1.md): thử 6 luật dựng có tính ca 8 giờ cho S5. Luật chỉ tính ca không giúp. money_oropt từ W0 lại được chọn, rẻ hơn savings 0,80% trên 20 cặp thử cuối. [Hướng dẫn review](review-2026-12-20.md) tóm tắt các nhánh ngày 20/12 theo thứ tự và chỉ ra kết luận nào chắc.

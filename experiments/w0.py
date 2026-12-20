@@ -114,9 +114,10 @@ def builder(name):
     return sys.modules[key].build
 
 
-def run(task):
+def run(task, get_instance=None, get_builder=None):
+    """One run. W1 passes its own instance and builder lookups."""
     family, day, seed, budget, method, shifted = task
-    inst = instance(family, day, shifted)
+    inst = (get_instance or instance)(family, day, shifted)
     data, kinds = problem(inst)
     row = dict(family=family, day=day, split=DAYS.get(day, "r11"), seed=seed, budget=budget,
                method=method, shifted=shifted, status="ok", build_s=0.0, start_vnd=None)
@@ -124,7 +125,7 @@ def run(task):
     initial = None
     if method != COLD:
         try:
-            plan = builder(method)(inst)
+            plan = (get_builder or builder)(method)(inst)
             row["start_vnd"] = b0.check(inst["b0"], plan)["vnd"]
             act = pyvrp.ActivityType.CLIENT
             initial = pyvrp.Solution(data, [
