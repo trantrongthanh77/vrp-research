@@ -1,0 +1,669 @@
+{
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "prompt": "Design one merge priority for mixed-fleet delivery with an eight-hour shift.\nWe maximize distance saved plus a * first + b * second. All features are normalized.\nChoose two distinct features and signed weights. Higher priority merges earlier.\nFeasibility and money savings are checked separately. Consider this objective: ",
+  "rules": {
+    "ai01": {
+      "first": "time_saved",
+      "a": -0.5,
+      "second": "shift_slack",
+      "b": -0.1
+    },
+    "ai02": {
+      "first": "asymmetry",
+      "a": 0.25,
+      "second": "weight",
+      "b": 0.5
+    },
+    "ai03": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "time_saved",
+      "b": 0.5
+    },
+    "ai04": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "weight",
+      "b": -0.5
+    },
+    "ai05": {
+      "first": "shift_slack",
+      "a": 0.5,
+      "second": "weight",
+      "b": 0.25
+    },
+    "ai06": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "weight",
+      "b": -0.25
+    },
+    "ai07": {
+      "first": "asymmetry",
+      "a": -0.5,
+      "second": "radial_gap",
+      "b": 0.25
+    },
+    "ai08": {
+      "first": "asymmetry",
+      "a": 0.5,
+      "second": "time_saved",
+      "b": -0.25
+    },
+    "ai09": {
+      "first": "time_saved",
+      "a": 0.25,
+      "second": "weight",
+      "b": -0.1
+    },
+    "ai10": {
+      "first": "time_saved",
+      "a": 0.25,
+      "second": "weight",
+      "b": 0.5
+    },
+    "ai11": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "time_saved",
+      "b": 0.1
+    },
+    "ai12": {
+      "first": "radial_gap",
+      "a": -0.1,
+      "second": "time_saved",
+      "b": 0.25
+    },
+    "ai13": {
+      "first": "asymmetry",
+      "a": -0.5,
+      "second": "weight",
+      "b": 0.1
+    },
+    "ai14": {
+      "first": "shift_slack",
+      "a": -0.1,
+      "second": "time_saved",
+      "b": 0.25
+    },
+    "ai15": {
+      "first": "weight",
+      "a": -0.25,
+      "second": "time_saved",
+      "b": 0.5
+    },
+    "ai16": {
+      "first": "radial_gap",
+      "a": 0.1,
+      "second": "weight",
+      "b": 0.5
+    },
+    "ai17": {
+      "first": "asymmetry",
+      "a": -0.1,
+      "second": "weight",
+      "b": -0.5
+    },
+    "ai18": {
+      "first": "asymmetry",
+      "a": 0.25,
+      "second": "time_saved",
+      "b": 0.5
+    },
+    "ai19": {
+      "first": "asymmetry",
+      "a": -0.1,
+      "second": "time_saved",
+      "b": -0.1
+    },
+    "ai20": {
+      "first": "asymmetry",
+      "a": 0.5,
+      "second": "weight",
+      "b": 0.5
+    }
+  },
+  "attempts": [
+    {
+      "seed": 2000,
+      "focus": "cluster remote stops",
+      "response": "{\"first\": \"weight\", \"a\": 0.1, \"second\": \"weight\", \"b\": 0.5}",
+      "tokens": 31,
+      "prompt_tokens": 92,
+      "duration_ns": 2440503800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2001,
+      "focus": "avoid long links",
+      "response": "{\n  \"first\": \"time_saved\",\n  \"a\": -0.5,\n  \"second\": \"shift_slack\",\n  \"b\": -0.1\n}",
+      "tokens": 43,
+      "prompt_tokens": 92,
+      "duration_ns": 1346665000,
+      "accepted": "ai01"
+    },
+    {
+      "seed": 2002,
+      "focus": "balance heavy loads",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.5,\n  \"second\": \"asymmetry\",\n  \"b\": -0.1\n}",
+      "tokens": 39,
+      "prompt_tokens": 92,
+      "duration_ns": 1165650600,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2003,
+      "focus": "reduce drive time",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.25,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 40,
+      "prompt_tokens": 92,
+      "duration_ns": 1237343300,
+      "accepted": "ai02"
+    },
+    {
+      "seed": 2004,
+      "focus": "avoid asymmetric detours",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.1,\n  \"second\": \"weight\",\n  \"b\": 0.25\n}",
+      "tokens": 38,
+      "prompt_tokens": 93,
+      "duration_ns": 1148754200,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2005,
+      "focus": "protect shift slack",
+      "response": "{ \"first\": \"weight\", \"a\": -0.5, \"second\": \"weight\", \"b\": 0.5 }",
+      "tokens": 32,
+      "prompt_tokens": 92,
+      "duration_ns": 874194200,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2006,
+      "focus": "pair bulky and light orders",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.25,\n  \"second\": \"weight\",\n  \"b\": 0.25\n}",
+      "tokens": 38,
+      "prompt_tokens": 94,
+      "duration_ns": 1211491700,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2007,
+      "focus": "keep radial distances similar",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": -0.1,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 37,
+      "prompt_tokens": 93,
+      "duration_ns": 1097838700,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2008,
+      "focus": "form dense short routes",
+      "response": "{\"first\": \"weight\", \"a\": 0.1, \"second\": \"weight\", \"b\": 0.5}",
+      "tokens": 31,
+      "prompt_tokens": 93,
+      "duration_ns": 1053700600,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2009,
+      "focus": "prioritize isolated customers",
+      "response": "{ \"first\": \"weight\", \"a\": 0.25, \"second\": \"weight\", \"b\": 0.5 }",
+      "tokens": 34,
+      "prompt_tokens": 92,
+      "duration_ns": 1083934900,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2010,
+      "focus": "cluster remote stops",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.1,\n  \"second\": \"time_saved\",\n  \"b\": 0.5\n}",
+      "tokens": 39,
+      "prompt_tokens": 92,
+      "duration_ns": 1173296600,
+      "accepted": "ai03"
+    },
+    {
+      "seed": 2011,
+      "focus": "avoid long links",
+      "response": "{ \"first\": \"weight\", \"a\": 0.25, \"second\": \"weight\", \"b\": 0.25 }",
+      "tokens": 35,
+      "prompt_tokens": 92,
+      "duration_ns": 1067586200,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2012,
+      "focus": "balance heavy loads",
+      "response": "{\n    \"first\": \"weight\",\n    \"a\": 0.5,\n    \"second\": \"weight\",\n    \"b\": 0.5\n}",
+      "tokens": 37,
+      "prompt_tokens": 92,
+      "duration_ns": 1062513800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2013,
+      "focus": "reduce drive time",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.1,\n  \"second\": \"weight\",\n  \"b\": -0.5\n}",
+      "tokens": 39,
+      "prompt_tokens": 92,
+      "duration_ns": 1457512100,
+      "accepted": "ai04"
+    },
+    {
+      "seed": 2014,
+      "focus": "avoid asymmetric detours",
+      "response": "{\n  \"first\": \"shift_slack\",\n  \"a\": 0.5,\n  \"second\": \"weight\",\n  \"b\": 0.25\n}",
+      "tokens": 42,
+      "prompt_tokens": 93,
+      "duration_ns": 1883339700,
+      "accepted": "ai05"
+    },
+    {
+      "seed": 2015,
+      "focus": "protect shift slack",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": -0.1,\n  \"second\": \"weight\",\n  \"b\": -0.5\n}",
+      "tokens": 41,
+      "prompt_tokens": 92,
+      "duration_ns": 2169248500,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2016,
+      "focus": "pair bulky and light orders",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.1,\n  \"second\": \"weight\",\n  \"b\": -0.25\n}",
+      "tokens": 42,
+      "prompt_tokens": 94,
+      "duration_ns": 1739794100,
+      "accepted": "ai06"
+    },
+    {
+      "seed": 2017,
+      "focus": "keep radial distances similar",
+      "response": "{\n    \"first\": \"asymmetry\",\n    \"a\": -0.5,\n    \"second\": \"asymmetry\",\n    \"b\": -0.5\n}",
+      "tokens": 41,
+      "prompt_tokens": 93,
+      "duration_ns": 1182854400,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2018,
+      "focus": "form dense short routes",
+      "response": "{\"first\": \"asymmetry\", \"a\": -0.5, \"second\": \"radial_gap\", \"b\": 0.25}",
+      "tokens": 38,
+      "prompt_tokens": 93,
+      "duration_ns": 1107297100,
+      "accepted": "ai07"
+    },
+    {
+      "seed": 2019,
+      "focus": "prioritize isolated customers",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": -0.5,\n  \"second\": \"asymmetry\",\n  \"b\": -0.5\n}",
+      "tokens": 39,
+      "prompt_tokens": 92,
+      "duration_ns": 1119134600,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2020,
+      "focus": "cluster remote stops",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.5,\n  \"second\": \"time_saved\",\n  \"b\": -0.25\n}",
+      "tokens": 41,
+      "prompt_tokens": 92,
+      "duration_ns": 1150485900,
+      "accepted": "ai08"
+    },
+    {
+      "seed": 2021,
+      "focus": "avoid long links",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": -0.5,\n  \"second\": \"asymmetry\",\n  \"b\": -0.5\n}",
+      "tokens": 39,
+      "prompt_tokens": 92,
+      "duration_ns": 1160975000,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2022,
+      "focus": "balance heavy loads",
+      "response": "{\n  \"first\": \"time_saved\",\n  \"a\": 0.25,\n  \"second\": \"weight\",\n  \"b\": -0.1\n}",
+      "tokens": 38,
+      "prompt_tokens": 92,
+      "duration_ns": 1249535800,
+      "accepted": "ai09"
+    },
+    {
+      "seed": 2023,
+      "focus": "reduce drive time",
+      "response": "{\n  \"first\": \"time_saved\",\n  \"a\": 0.25,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 39,
+      "prompt_tokens": 92,
+      "duration_ns": 1236585300,
+      "accepted": "ai10"
+    },
+    {
+      "seed": 2024,
+      "focus": "avoid asymmetric detours",
+      "response": "{ \"first\": \"weight\", \"a\" : 0.5, \"second\": \"weight\", \"b\": 0.5 }",
+      "tokens": 35,
+      "prompt_tokens": 93,
+      "duration_ns": 1041752800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2025,
+      "focus": "protect shift slack",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": -0.1,\n  \"second\": \"weight\",\n  \"b\": -0.25\n}",
+      "tokens": 40,
+      "prompt_tokens": 92,
+      "duration_ns": 983282300,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2026,
+      "focus": "pair bulky and light orders",
+      "response": "{\"first\": \"asymmetry\", \"a\": 0.1, \"second\": \"asymmetry\", \"b\": 0.5}",
+      "tokens": 33,
+      "prompt_tokens": 94,
+      "duration_ns": 970663900,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2027,
+      "focus": "keep radial distances similar",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": 0.25,\n  \"second\": \"asymmetry\",\n  \"b\": 0.1\n}",
+      "tokens": 41,
+      "prompt_tokens": 93,
+      "duration_ns": 1146588800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2028,
+      "focus": "form dense short routes",
+      "response": "{ \"first\": \"weight\", \"a\": 0.5, \"second\": \"weight\", \"b\": 0.25 }",
+      "tokens": 34,
+      "prompt_tokens": 93,
+      "duration_ns": 1110076100,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2029,
+      "focus": "prioritize isolated customers",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.25,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 38,
+      "prompt_tokens": 92,
+      "duration_ns": 995775100,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2030,
+      "focus": "cluster remote stops",
+      "response": "{ \"first\": \"weight\", \"a\" : -0.1, \"second\": \"weight\", \"b\" : 0.25 }",
+      "tokens": 36,
+      "prompt_tokens": 92,
+      "duration_ns": 1037702400,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2031,
+      "focus": "avoid long links",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.5,\n  \"second\": \"weight\",\n  \"b\": 0.1\n}",
+      "tokens": 37,
+      "prompt_tokens": 92,
+      "duration_ns": 1103983600,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2032,
+      "focus": "balance heavy loads",
+      "response": "{ \"first\": \"weight\", \"a\": 0.5, \"second\": \"weight\", \"b\": 0.5 }",
+      "tokens": 33,
+      "prompt_tokens": 92,
+      "duration_ns": 1112345900,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2033,
+      "focus": "reduce drive time",
+      "response": "{ \"first\": \"weight\", \"a\": 0.1, \"second\": \"weight\", \"b\": 0.5 }",
+      "tokens": 32,
+      "prompt_tokens": 92,
+      "duration_ns": 1043779800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2034,
+      "focus": "avoid asymmetric detours",
+      "response": "{\n    \"first\": \"weight\",\n    \"a\": 0.5,\n    \"second\": \"weight\",\n    \"b\": 0.5\n}",
+      "tokens": 37,
+      "prompt_tokens": 93,
+      "duration_ns": 1054973400,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2035,
+      "focus": "protect shift slack",
+      "response": "{ \"first\": \"asymmetry\", \"a\": 0.1, \"second\": \"time_saved\", \"b\": 0.1 }",
+      "tokens": 35,
+      "prompt_tokens": 92,
+      "duration_ns": 1063487500,
+      "accepted": "ai11"
+    },
+    {
+      "seed": 2036,
+      "focus": "pair bulky and light orders",
+      "response": "{ \"first\": \"weight\", \"a\": -0.1, \"second\": \"weight\", \"b\": -0.25 }",
+      "tokens": 34,
+      "prompt_tokens": 94,
+      "duration_ns": 952602000,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2037,
+      "focus": "keep radial distances similar",
+      "response": "{\n  \"first\": \"radial_gap\",\n  \"a\": -0.1,\n  \"second\": \"time_saved\",\n  \"b\": 0.25\n}",
+      "tokens": 41,
+      "prompt_tokens": 93,
+      "duration_ns": 1136997100,
+      "accepted": "ai12"
+    },
+    {
+      "seed": 2038,
+      "focus": "form dense short routes",
+      "response": "{\"first\": \"asymmetry\", \"a\": -0.5, \"second\": \"asymmetry\", \"b\": 0.1}",
+      "tokens": 33,
+      "prompt_tokens": 93,
+      "duration_ns": 970672700,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2039,
+      "focus": "prioritize isolated customers",
+      "response": "{ \"first\": \"weight\", \"a\": -0.1, \"second\": \"weight\", \"b\": -0.25 }",
+      "tokens": 33,
+      "prompt_tokens": 92,
+      "duration_ns": 904590800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2040,
+      "focus": "cluster remote stops",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": -0.25,\n  \"second\": \"asymmetry\",\n  \"b\": 0.1\n}",
+      "tokens": 41,
+      "prompt_tokens": 92,
+      "duration_ns": 1085278200,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2041,
+      "focus": "avoid long links",
+      "response": "{ \"first\": \"asymmetry\", \"a\": -0.5, \"second\": \"weight\",\"b\": 0.1 }",
+      "tokens": 33,
+      "prompt_tokens": 92,
+      "duration_ns": 1093300900,
+      "accepted": "ai13"
+    },
+    {
+      "seed": 2042,
+      "focus": "balance heavy loads",
+      "response": "{ \"first\": \"weight\", \"a\": 0.25, \"second\": \"weight\",\"b\": -0.1 }",
+      "tokens": 33,
+      "prompt_tokens": 92,
+      "duration_ns": 981166300,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2043,
+      "focus": "reduce drive time",
+      "response": "{\n  \"first\": \"weight\", \"a\": 0.25, \"second\": \"weight\",\n  \"b\": 0.1\n}",
+      "tokens": 36,
+      "prompt_tokens": 92,
+      "duration_ns": 1185458300,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2044,
+      "focus": "avoid asymmetric detours",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.5,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 37,
+      "prompt_tokens": 93,
+      "duration_ns": 1099119100,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2045,
+      "focus": "protect shift slack",
+      "response": "{\n  \"first\": \"shift_slack\",\n  \"a\": -0.1,\n  \"second\": \"time_saved\",\n  \"b\": 0.25\n}",
+      "tokens": 40,
+      "prompt_tokens": 92,
+      "duration_ns": 1200803600,
+      "accepted": "ai14"
+    },
+    {
+      "seed": 2046,
+      "focus": "pair bulky and light orders",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": -0.25,\n  \"second\": \"time_saved\",\n  \"b\": 0.5\n}",
+      "tokens": 38,
+      "prompt_tokens": 94,
+      "duration_ns": 1236184700,
+      "accepted": "ai15"
+    },
+    {
+      "seed": 2047,
+      "focus": "keep radial distances similar",
+      "response": "{\n  \"first\": \"radial_gap\",\n  \"a\": 0.1,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 41,
+      "prompt_tokens": 93,
+      "duration_ns": 1172997700,
+      "accepted": "ai16"
+    },
+    {
+      "seed": 2048,
+      "focus": "form dense short routes",
+      "response": "{ \"first\": \"weight\", \"a\": 0.5, \"second\": \"weight\",\"b\": 0.5 }",
+      "tokens": 32,
+      "prompt_tokens": 93,
+      "duration_ns": 1134123000,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2049,
+      "focus": "prioritize isolated customers",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": -0.1,\n  \"second\": \"asymmetry\",\n  \"b\": -0.25\n}",
+      "tokens": 40,
+      "prompt_tokens": 92,
+      "duration_ns": 1188449500,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2050,
+      "focus": "cluster remote stops",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": -0.1,\n  \"second\": \"asymmetry\",\n  \"b\": -0.25\n}",
+      "tokens": 41,
+      "prompt_tokens": 92,
+      "duration_ns": 1121237200,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2051,
+      "focus": "avoid long links",
+      "response": "{\n    \"first\": \"asymmetry\",\n    \"a\": -0.1,\n    \"second\": \"asymmetry\",\n    \"b\": -0.5\n}",
+      "tokens": 42,
+      "prompt_tokens": 92,
+      "duration_ns": 1216459100,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2052,
+      "focus": "balance heavy loads",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.5,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 37,
+      "prompt_tokens": 92,
+      "duration_ns": 1111833300,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2053,
+      "focus": "reduce drive time",
+      "response": "{\n  \"first\": \"asymmetry\",\n  \"a\": -0.1,\n  \"second\": \"weight\",\n  \"b\": -0.5\n}",
+      "tokens": 38,
+      "prompt_tokens": 92,
+      "duration_ns": 1186398800,
+      "accepted": "ai17"
+    },
+    {
+      "seed": 2054,
+      "focus": "avoid asymmetric detours",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": 0.5,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 37,
+      "prompt_tokens": 93,
+      "duration_ns": 1169262800,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2055,
+      "focus": "protect shift slack",
+      "response": "{ \"first\" : \"weight\", \"a\" : 0.5, \"second\" : \"weight\", \"b\" : 0.5 }",
+      "tokens": 36,
+      "prompt_tokens": 92,
+      "duration_ns": 1145389000,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2056,
+      "focus": "pair bulky and light orders",
+      "response": "{\"first\": \"asymmetry\", \"a\": 0.25, \"second\": \"time_saved\", \"b\": 0.5}",
+      "tokens": 37,
+      "prompt_tokens": 94,
+      "duration_ns": 1127671400,
+      "accepted": "ai18"
+    },
+    {
+      "seed": 2057,
+      "focus": "keep radial distances similar",
+      "response": "{\n  \"first\": \"weight\",\n  \"a\": -0.5,\n  \"second\": \"weight\",\n  \"b\": 0.5\n}",
+      "tokens": 35,
+      "prompt_tokens": 93,
+      "duration_ns": 986638300,
+      "error": "Repeated feature"
+    },
+    {
+      "seed": 2058,
+      "focus": "form dense short routes",
+      "response": "{ \"first\": \"asymmetry\", \"a\": -0.1, \"second\": \"time_saved\", \"b\": -0.1 }",
+      "tokens": 34,
+      "prompt_tokens": 93,
+      "duration_ns": 975605300,
+      "accepted": "ai19"
+    },
+    {
+      "seed": 2059,
+      "focus": "prioritize isolated customers",
+      "response": "{ \"first\": \"asymmetry\", \"a\": 0.5, \"second\": \"weight\", \"b\": 0.5 }",
+      "tokens": 35,
+      "prompt_tokens": 92,
+      "duration_ns": 1078799300,
+      "accepted": "ai20"
+    }
+  ]
+}

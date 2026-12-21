@@ -51,7 +51,7 @@ def busy(inst, path):
     return int(sum(s[a, b] for a, b in zip(path, path[1:]))) + inst["service"] * (len(path) - 2)
 
 
-def savings_routes(inst, lam=1.0, money=False):
+def savings_routes(inst, lam=1.0, money=False, priority=None):
     """Clarke and Wright on the directed matrix, merging up to the largest
     vehicle, keeping enough large vehicles for the heavy routes and, when there
     is a shift, keeping each route within it. With money=True a merge must also
@@ -62,6 +62,8 @@ def savings_routes(inst, lam=1.0, money=False):
     cap = max(types, key=lambda t: t["kg"])
     shift = inst.get("shift")
     sav = m[1:, [0]] + m[[0], 1:] - lam * m[1:, 1:]
+    if priority is not None:
+        sav = priority(inst, sav)
     np.fill_diagonal(sav, -np.inf)
     flat = np.argsort(-sav, axis=None, kind="stable")
     route = {i: [i] for i in range(1, n + 1)}
