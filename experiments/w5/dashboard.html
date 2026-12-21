@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W5 · Chi phí theo thời gian tối ưu</title>
+<style>
+*{box-sizing:border-box} body{background:#f5f5ef;color:#172c32;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:4vw 22px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(26px,4vw,44px);line-height:1.18;letter-spacing:-.035em}
+h2{font-size:21px}header{border-top:4px solid #136556;padding-top:18px;margin-bottom:28px}
+small,label{font-weight:650;color:#426266}header small{letter-spacing:.12em}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}label{flex:1;min-width:200px}
+label:first-child{flex:2}select{width:100%;display:block;font:inherit;background:white;color:#173d43;border:1px solid #a2b8b2;border-radius:6px;padding:9px;margin-top:6px}
+section{background:white;padding:22px;border:1px solid #d8e1db;border-radius:10px;margin:16px 0}
+.stats{display:flex;gap:24px;flex-wrap:wrap}strong{display:block;font-size:25px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+svg{width:100%;min-width:610px;display:block} .scroll{overflow-x:auto}svg text{font:15px system-ui;fill:#234950}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}
+th,td{border-bottom:1px solid #e3e9e6;text-align:right;padding:10px}th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:#416266}p,footer{color:#455d62}a{color:#126355} .key{font-size:14px}
+@media(max-width:550px){section{padding:14px}main{padding:24px 12px}.stats{gap:12px 24px}}
+</style>
+<main>
+<header><small>W5 &nbsp; / &nbsp; S5 · 400 ĐƠN · CA 8 GIỜ</small>
+<h1>Chi phí thay đổi thế nào khi PyVRP chạy lâu hơn?</h1>
+<p>Chọn một phép so sánh. Giá trị dương nghĩa là cấu hình thứ nhất rẻ hơn đối chứng.</p></header>
+<div class="controls">
+<label>So sánh<select id="contrast"></select></label>
+<label>Đồng hồ<select id="clock"><option value="total">Tổng thời gian</option><option value="solver">Chỉ tính PyVRP</option></select></label>
+</div>
+<section>
+<h2 id="name"></h2>
+<div class="stats" aria-live="polite">
+<div><small>Lúc dựng xong</small><strong id="initial"></strong></div>
+<div><small>Sau 20 giây</small><strong id="final"></strong></div>
+<div><small>KTC 95% ở 20 giây</small><strong id="interval"></strong></div>
+</div>
+<div class="scroll"><svg id="chart" viewBox="0 0 880 315" role="img" aria-label="Mức tiết kiệm theo mốc thời gian và khoảng tin cậy"></svg></div>
+<p class="key">Thanh dọc là khoảng tin cậy 95% theo seed. Các mốc được đặt cách đều để dễ so sánh.</p>
+</section>
+<section><h2>Mức tiết kiệm so với đối chứng</h2>
+<div class="scroll"><table><thead><tr><th>Mốc</th><th>Trung bình</th><th>KTC 95%</th><th>Thắng</th><th>Ban đầu trừ hiện tại<br>(điểm %)</th></tr></thead>
+<tbody id="rows"></tbody></table></div></section>
+<footer>Ba ngày 41–43, năm seed mỗi ngày. Lúc dựng xong chỉ đếm ba ngày vì phương án đầu lặp lại giữa các seed. Mốc tổng tính cả thời gian dựng. Khoảng tin cậy chỉ phản ánh biến động giữa seed trên ba ngày này.
+<p><a href="W5.md">Thiết kế</a> · <a href="W5.csv">So sánh</a> · <a href="W5-runs.csv">240 lượt chạy</a></p></footer>
+</main>
+<script>
+const data = __DATA__;
+const el = id => document.getElementById(id);
+const pct = v => (v>0?"+":"")+v.toFixed(3).replace(".",",").replace("-","−")+"%";
+const ci = r => pct(r.ci_low)+" đến "+pct(r.ci_high);
+for(const [key,title] of Object.entries(data.names)){
+  const option = document.createElement("option");
+  option.value = key;
+  option.textContent = title;
+  el("contrast").append(option);
+}
+function render(){
+  const key=el("contrast").value;
+  const series=data.rows.filter(r=>r.contrast===key && r.clock===el("clock").value);
+  const first=series[0],last=series.at(-1),start=first.start_pct;
+  el("name").textContent=data.names[key];
+  el("initial").textContent=pct(start);
+  el("final").textContent=pct(last.mean_pct);
+  el("interval").textContent=ci(last);
+  const points=[{mean_pct:start},...series];
+  const lo=Math.min(0,start,...series.map(r=>r.ci_low));
+  const hi=Math.max(0,start,...series.map(r=>r.ci_high));
+  const step=Math.max(0.01,Math.ceil((hi-lo)*100/4)/100);
+  const bottom=Math.floor(lo/step),top=Math.max(bottom+1,Math.ceil(hi/step));
+  const y=v=>264-228*(v/step-bottom)/(top-bottom);
+  const x=i=>135+168*i;
+  let svg="";
+  for(let k=bottom;k<=top;k++){
+    const yy=y(k*step);
+    svg+='<path d="M90 '+yy+'H856" stroke="'+(k===0?"#52776d":"#dce6e1")+'"/><text x="78" y="'+(yy+5)+'" text-anchor="end">'+(k*step).toFixed(2).replace(".",",")+'%</text>';
+  }
+  svg+='<polyline fill="none" stroke="#126658" stroke-width="3" points="'+points.map((p,i)=>x(i)+","+y(p.mean_pct)).join(" ")+'"/>';
+  points.forEach((p,i)=>{
+    const xx=x(i), yy=y(p.mean_pct);
+    if(i){
+      const high=y(p.ci_high),low=y(p.ci_low);
+      svg+='<path d="M'+xx+" "+high+"V"+low+" M"+(xx-8)+" "+high+"h16 M"+(xx-8)+" "+low+'h16" stroke="#547295" stroke-width="2.5"/>';
+    }
+    svg+='<circle cx="'+xx+'" cy="'+yy+'" r="6" fill="#126658" stroke="white" stroke-width="2"><title>'+pct(p.mean_pct)+'</title></circle><text x="'+xx+'" y="296" text-anchor="middle">'+(i?p.seconds+" giây":"Ban đầu")+'</text>';
+  });
+  el("chart").innerHTML=svg;
+  el("rows").innerHTML="<tr><td>Ban đầu</td><td>"+pct(start)+"</td><td>—</td><td>"+first.start_wins+"/3</td><td>—</td></tr>"+
+    series.map(r=>"<tr><td>"+r.seconds+" giây</td><td>"+pct(r.mean_pct)+"</td><td>"+ci(r)+"</td><td>"+r.wins+"/"+r.pairs+"</td><td>"+pct(r.drop_pp).slice(0,-1)+"</td></tr>").join("");
+}
+el("clock").onchange=el("contrast").onchange=render;
+render();
+</script>
+</html>
