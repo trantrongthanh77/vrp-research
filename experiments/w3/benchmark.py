@@ -6,12 +6,12 @@ from hashlib import sha256
 
 from experiments.w2.__main__ import IMAGE, docker, rank
 from experiments.w2.worker import CONTROLS
-from experiments.w3.protocol import (ARMS, BUDGETS, DAYS, ORDER_SEED, ROOT, SAMPLE_SEED,
-                                     SEEDS, candidates, tasks)
+from experiments.w3 import protocol as w3
+from experiments.w3.protocol import ARMS, ROOT
 
 
-def verify(rows, stage, rules):
-    expected = {t for t, _ in tasks(stage, rules)}
+def verify(rows, stage, rules, protocol=w3):
+    expected = {t for t, _ in protocol.tasks(stage, rules)}
     actual = {(r["family"], r["day"], r["seed"], r["budget"], r["method"], r["shifted"])
               for r in rows}
     if actual != expected or len(rows) != len(expected):
@@ -47,41 +47,41 @@ def freeze(path, value):
             f.write("\n")
 
 
-def execute(folder, stage, rules, workers, image):
+def execute(folder, stage, rules, workers, image, protocol=w3):
     path = folder / f"{stage}.jsonl"
     if not path.exists():
         pending = path.with_suffix(".partial")
         job = json.dumps(dict(stage=stage, rules=rules, workers=workers))
-        count = len(tasks(stage, rules))
+        count = len(protocol.tasks(stage, rules))
         print(stage, count, flush=True)
         cmd = docker(workers, image)
-        cmd[-1:] = ["--entrypoint=python", image, "-m", "experiments.w3.worker"]
+        cmd[-1:] = ["--entrypoint=python", image, "-m", protocol.WORKER]
         with pending.open("x") as log:
             subprocess.run(cmd, input=job, stdout=log, check=True, text=True,
                            timeout=120 + 40 * count / workers)
         pending.rename(path)
     rows = [json.loads(line) for line in path.read_text().splitlines()]
-    verify(rows, stage, rules)
+    verify(rows, stage, rules, protocol)
     return rows
 
 
-def run(folder, workers):
+def run(folder, workers, protocol=w3):
     folder.mkdir(parents=True, exist_ok=True)
-    groups = candidates()
+    groups = protocol.candidates()
     image = subprocess.check_output(["docker", "image", "inspect", IMAGE, "--format",
                                      "{{.Id}}"], text=True).strip()
     freeze(folder / "protocol.json", dict(
-        image=image, workers=workers, sample_seed=SAMPLE_SEED, order_seed=ORDER_SEED,
-        days={k: list(v) for k, v in DAYS.items()}, seeds=SEEDS, budgets=list(BUDGETS),
+        image=image, workers=workers, sample_seed=protocol.SAMPLE_SEED, order_seed=protocol.ORDER_SEED,
+        days={k: list(v) for k, v in protocol.DAYS.items()}, seeds=protocol.SEEDS, budgets=list(protocol.BUDGETS),
         matrix=sha256((ROOT / "runs/r10/S5/500.npz").read_bytes()).hexdigest(),
         groups=groups))
-    dev = execute(folder, "dev", select(groups, groups), workers, image)
+    dev = execute(folder, "dev", select(groups, groups), workers, image, protocol)
     top = shortlist(dev, groups, 3)
     freeze(folder / "shortlist.json", top)
     print(top, flush=True)
-    val = execute(folder, "val", select(groups, top), workers, image)
+    val = execute(folder, "val", select(groups, top), workers, image, protocol)
     finals = shortlist(val, top, 1)
     freeze(folder / "frozen.json", finals)
     print(finals, flush=True)
-    test = execute(folder, "test", select(groups, finals), workers, image)
+    test = execute(folder, "test", select(groups, finals), workers, image, protocol)
     return dev + val + test

@@ -1,0 +1,489 @@
+{
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "prompt": "Choose a routing pipeline for 400 deliveries, three truck sizes, 8h shifts.\nMinimize fixed plus driving cost after 5s or 20s of PyVRP including construction.\nStart with savings, geographic clusters, remote priority or farthest-first insertion.\nChoose assignment by load or minimum cost. Transfer orders to nearby trucks\n(none, 6 or 16 neighbors, or two passes). Or-opt reorders stops before/after transfer.\nUse distinct operators efficiently. Consider this goal: ",
+  "rules": {
+    "ai01": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai02": {
+      "start": "remote_clusters",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai03": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "ai04": {
+      "start": "cluster12",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai05": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "ai06": {
+      "start": "savings",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai07": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai08": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai09": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai10": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "off"
+    },
+    "ai11": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai12": {
+      "start": "savings",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "after"
+    },
+    "ai13": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai14": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "after"
+    },
+    "ai15": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai16": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "after"
+    },
+    "ai17": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai18": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "ai19": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai20": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "off"
+    }
+  },
+  "attempts": [
+    {
+      "seed": 4000,
+      "focus": "group customers by road distance",
+      "response": "{\"start\": \"remote_clusters\", \"vehicles\": \"min_cost\", \"transfer\": \"near16\", \"or_opt\": \"both\"}",
+      "tokens": 40,
+      "prompt_tokens": 139,
+      "duration_ns": 2797242700,
+      "accepted": "ai01"
+    },
+    {
+      "seed": 4001,
+      "focus": "serve remote customers early",
+      "response": "{ \"start\": \"remote_clusters\",\n  \"vehicles\": \"load\",\n  \"transfer\": \"near16\",\n  \"or_opt\": \"after\" }",
+      "tokens": 45,
+      "prompt_tokens": 138,
+      "duration_ns": 1526314100,
+      "accepted": "ai02"
+    },
+    {
+      "seed": 4002,
+      "focus": "reduce fixed costs",
+      "response": "{\n    \"start\": \"remote_first\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"off\"\n}",
+      "tokens": 44,
+      "prompt_tokens": 137,
+      "duration_ns": 1331128100,
+      "accepted": "ai03"
+    },
+    {
+      "seed": 4003,
+      "focus": "balance driving and loads",
+      "response": "{ \"start\": \"cluster12\", \"vehicles\": \"load\", \"transfer\": \"near16\",\"or_opt\":\"both\"}",
+      "tokens": 43,
+      "prompt_tokens": 138,
+      "duration_ns": 1968954500,
+      "accepted": "ai04"
+    },
+    {
+      "seed": 4004,
+      "focus": "remove short routes",
+      "response": "{\n    \"start\": \"remote_clusters\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"before\"\n}",
+      "tokens": 44,
+      "prompt_tokens": 137,
+      "duration_ns": 1660588300,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4005,
+      "focus": "spend less time building",
+      "response": "{ \"start\": \"cluster12\", \"vehicles\": \"min_cost\", \"transfer\": \"none\",\n\"or_opt\": \"off\"}",
+      "tokens": 47,
+      "prompt_tokens": 138,
+      "duration_ns": 1606233500,
+      "accepted": "ai05"
+    },
+    {
+      "seed": 4006,
+      "focus": "reduce long detours",
+      "response": "{\n  \"start\": \"savings\",\n  \"vehicles\": \"min_cost\",\n  \"transfer\": \"near16\",\n  \"or_opt\": \"after\"\n}",
+      "tokens": 41,
+      "prompt_tokens": 138,
+      "duration_ns": 1280508500,
+      "accepted": "ai06"
+    },
+    {
+      "seed": 4007,
+      "focus": "prioritize scattered stops",
+      "response": "{ \"start\": \"cluster12\", \"vehicles\": \"load\", \"transfer\" : \"near16\",\"or_opt\":\"both\"}",
+      "tokens": 40,
+      "prompt_tokens": 137,
+      "duration_ns": 1685222900,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4008,
+      "focus": "group customers by road distance",
+      "response": "{\n  \"start\": \"cluster12\",\n  \"vehicles\": \"min_cost\",\n  \"transfer\": \"none\",\n  \"or_opt\": \"both\"\n}",
+      "tokens": 40,
+      "prompt_tokens": 139,
+      "duration_ns": 1552489900,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4009,
+      "focus": "serve remote customers early",
+      "response": "{\n    \"start\": \"remote_first\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"before\"\n}",
+      "tokens": 44,
+      "prompt_tokens": 138,
+      "duration_ns": 1840979600,
+      "accepted": "ai07"
+    },
+    {
+      "seed": 4010,
+      "focus": "reduce fixed costs",
+      "response": "{\n  \"start\":\n  \"remote_first\",\n  \"vehicles\": \"min_cost\",\n  \"transfer\": \"near16\",\n  \"or_opt\": \"after\"\n}",
+      "tokens": 43,
+      "prompt_tokens": 137,
+      "duration_ns": 1702068200,
+      "accepted": "ai08"
+    },
+    {
+      "seed": 4011,
+      "focus": "balance driving and loads",
+      "response": "{\n    \"start\": \"remote_clusters\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"before\"\n}",
+      "tokens": 44,
+      "prompt_tokens": 138,
+      "duration_ns": 1402289400,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4012,
+      "focus": "remove short routes",
+      "response": "{\n    \"start\": \"savings\",\n    \"vehicles\": \"load\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"both\"\n}",
+      "tokens": 41,
+      "prompt_tokens": 137,
+      "duration_ns": 1728958500,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4013,
+      "focus": "spend less time building",
+      "response": "{\n  \"start\": \"cluster12\",\n  \"vehicles\": \"min_cost\",\n  \"transfer\": \"near16\",\n  \"or_opt\": \"before\"\n}",
+      "tokens": 50,
+      "prompt_tokens": 138,
+      "duration_ns": 2016825600,
+      "accepted": "ai09"
+    },
+    {
+      "seed": 4014,
+      "focus": "reduce long detours",
+      "response": "{\n    \"start\": \"remote_first\",\n    \"vehicles\": \"min_cost\", \"transfer\": \"none\",\n    \"or_opt\": \"before\"\n}",
+      "tokens": 40,
+      "prompt_tokens": 138,
+      "duration_ns": 1516888400,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4015,
+      "focus": "prioritize scattered stops",
+      "response": "{\n    \"start\": \"remote_first\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"off\"\n}",
+      "tokens": 39,
+      "prompt_tokens": 137,
+      "duration_ns": 1272788200,
+      "accepted": "ai10"
+    },
+    {
+      "seed": 4016,
+      "focus": "group customers by road distance",
+      "response": "{\n    \"start\": \"remote_clusters\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"before\"\n}",
+      "tokens": 47,
+      "prompt_tokens": 139,
+      "duration_ns": 1433313500,
+      "accepted": "ai11"
+    },
+    {
+      "seed": 4017,
+      "focus": "serve remote customers early",
+      "response": "{\n  \"start\": \"savings\",\n  \"vehicles\": \"min_cost\",\n  \"transfer\": \"near16\",\n  \"or_opt\": \"after\"\n}",
+      "tokens": 45,
+      "prompt_tokens": 138,
+      "duration_ns": 1343743600,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4018,
+      "focus": "reduce fixed costs",
+      "response": "{\n    \"start\": \"cluster12\",\n    \"vehicles\": \"load\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"both\"\n}",
+      "tokens": 47,
+      "prompt_tokens": 137,
+      "duration_ns": 1422651300,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4019,
+      "focus": "balance driving and loads",
+      "response": "{\"start\":\"farthest_insert\",\"vehicles\":\"min_cost\",\"transfer\":\"none\",\"or_opt\":\"before\"}",
+      "tokens": 34,
+      "prompt_tokens": 138,
+      "duration_ns": 1186466600,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4020,
+      "focus": "remove short routes",
+      "response": "{ \"start\": \"savings\", \"vehicles\": \"min_cost\", \"transfer\": \"none\", \"or_opt\": \"both\"}",
+      "tokens": 34,
+      "prompt_tokens": 137,
+      "duration_ns": 954457600,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4021,
+      "focus": "spend less time building",
+      "response": "{\n    \"start\": \"savings\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"none\", \"or_opt\": \"after\"\n}",
+      "tokens": 46,
+      "prompt_tokens": 138,
+      "duration_ns": 1249820100,
+      "accepted": "ai12"
+    },
+    {
+      "seed": 4022,
+      "focus": "reduce long detours",
+      "response": "{\n    \"start\": \"farthest_insert\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"both\"\n}",
+      "tokens": 48,
+      "prompt_tokens": 138,
+      "duration_ns": 1733437700,
+      "accepted": "ai13"
+    },
+    {
+      "seed": 4023,
+      "focus": "prioritize scattered stops",
+      "response": "{\n    \"start\": \"remote_clusters\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"after\"\n}",
+      "tokens": 42,
+      "prompt_tokens": 137,
+      "duration_ns": 1451827500,
+      "accepted": "ai14"
+    },
+    {
+      "seed": 4024,
+      "focus": "group customers by road distance",
+      "response": "{\n    \"start\": \"farthest_insert\",\n    \"vehicles\": \"load\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"after\"\n}",
+      "tokens": 46,
+      "prompt_tokens": 139,
+      "duration_ns": 1388118000,
+      "accepted": "ai15"
+    },
+    {
+      "seed": 4025,
+      "focus": "serve remote customers early",
+      "response": "{\n  \"start\": \"remote_first\", \"vehicles\": \"min_cost\", \"transfer\": \"near16\", \"or_opt\": \"before\"\n}",
+      "tokens": 43,
+      "prompt_tokens": 138,
+      "duration_ns": 1432274300,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4026,
+      "focus": "reduce fixed costs",
+      "response": "{ \"start\" : \"cluster12\", \"vehicles\" : \"min_cost\", \"transfer\": \"none\",\"or_opt\": \"after\"}",
+      "tokens": 42,
+      "prompt_tokens": 137,
+      "duration_ns": 1309588400,
+      "accepted": "ai16"
+    },
+    {
+      "seed": 4027,
+      "focus": "balance driving and loads",
+      "response": "{ \"start\":\"farthest_insert\",\"vehicles\":\"load\",\"transfer\": \"near16\",\"or_opt\":\"both\"}",
+      "tokens": 36,
+      "prompt_tokens": 138,
+      "duration_ns": 1145203300,
+      "accepted": "ai17"
+    },
+    {
+      "seed": 4028,
+      "focus": "remove short routes",
+      "response": "{\n    \"start\": \"remote_clusters\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"off\"\n}",
+      "tokens": 47,
+      "prompt_tokens": 137,
+      "duration_ns": 1208010600,
+      "accepted": "ai18"
+    },
+    {
+      "seed": 4029,
+      "focus": "spend less time building",
+      "response": "{ \"start\": \"farthest_insert\", \"vehicles\": \"min_cost\", \"transfer\": \"near16\", \"or_opt\": \"before\" }",
+      "tokens": 48,
+      "prompt_tokens": 138,
+      "duration_ns": 1523914700,
+      "accepted": "ai19"
+    },
+    {
+      "seed": 4030,
+      "focus": "reduce long detours",
+      "response": "{ \"start\":\"savings\", \"vehicles\": \"min_cost\", \"transfer\":\"none\", \"or_opt\": \"both\"}",
+      "tokens": 32,
+      "prompt_tokens": 138,
+      "duration_ns": 953669300,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4031,
+      "focus": "prioritize scattered stops",
+      "response": "{\n  \"start\": \"remote_first\",\n  \"vehicles\": \"min_cost\",\n  \"transfer\": \"none\",\n  \"or_opt\": \"before\"\n}",
+      "tokens": 41,
+      "prompt_tokens": 137,
+      "duration_ns": 1068117900,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4032,
+      "focus": "group customers by road distance",
+      "response": "{\n    \"start\": \"cluster12\",\n    \"vehicles\": \"min_cost\",\n    \"transfer\": \"near16\",\n    \"or_opt\": \"before\"\n}",
+      "tokens": 52,
+      "prompt_tokens": 139,
+      "duration_ns": 1500988900,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4033,
+      "focus": "serve remote customers early",
+      "response": "{ \"start\" : \"savings\", \"vehicles\" : \"min_cost\", \"transfer\" : \"none\",\"or_opt\":\"before\"}",
+      "tokens": 34,
+      "prompt_tokens": 138,
+      "duration_ns": 999597100,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4034,
+      "focus": "reduce fixed costs",
+      "response": "{\n  \"start\": \"savings\",\n  \"vehicles\": \"load\",\n  \"transfer\": \"none\",\n  \"or_opt\": \"both\"\n}",
+      "tokens": 40,
+      "prompt_tokens": 137,
+      "duration_ns": 1166517200,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4035,
+      "focus": "balance driving and loads",
+      "response": "{ \"start\" : \"remote_clusters\", \"vehicles\": \"min_cost\", \"transfer\": \"near16\", \"or_opt\": \"both\" }",
+      "tokens": 44,
+      "prompt_tokens": 138,
+      "duration_ns": 1337937400,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4036,
+      "focus": "remove short routes",
+      "response": "{\"start\": \"savings\",\"vehicles\": \"min_cost\",\"transfer\":\"near16\",\"or_opt\":\"after\"}",
+      "tokens": 30,
+      "prompt_tokens": 137,
+      "duration_ns": 939132500,
+      "error": "Duplicate formula"
+    },
+    {
+      "seed": 4037,
+      "focus": "spend less time building",
+      "response": "{\"start\": \"savings\",\"vehicles\": \"min_cost\",\"transfer\": \"none\", \"or_opt\": \"before\"}",
+      "tokens": 29,
+      "prompt_tokens": 138,
+      "duration_ns": 953486000,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4038,
+      "focus": "reduce long detours",
+      "response": "{\n    \"start\": \"remote_first\",\n    \"vehicles\": \"load\",\n    \"transfer\": \"none\",\n    \"or_opt\": \"both\"\n}",
+      "tokens": 41,
+      "prompt_tokens": 138,
+      "duration_ns": 1259953100,
+      "error": "No transfer to precede"
+    },
+    {
+      "seed": 4039,
+      "focus": "prioritize scattered stops",
+      "response": "{ \"start\": \"farthest_insert\", \"vehicles\": \"min_cost\", \"transfer\": \"near6\", \"or_opt\": \"off\" }",
+      "tokens": 40,
+      "prompt_tokens": 137,
+      "duration_ns": 1648880500,
+      "accepted": "ai20"
+    }
+  ]
+}

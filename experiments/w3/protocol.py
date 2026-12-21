@@ -7,6 +7,8 @@ from itertools import combinations, product
 from experiments.w2.generate import FEATURES, WEIGHTS, RULES, ROOT, validate
 from experiments.w2.worker import CONTROLS
 
+NAME = "W3"
+WORKER = "experiments.w3.worker"
 OUT = ROOT / "runs" / "w3"
 ARMS = ("ai", "random")
 DAYS = {"dev": range(25, 29), "val": range(29, 31), "test": range(31, 33)}
@@ -30,8 +32,12 @@ def candidates():
 
 
 def tasks(stage, rules):
+    return schedule(DAYS[stage], SEEDS[stage], rules, ORDER_SEED)
+
+
+def schedule(days, seeds, rules, order_seed):
     items = [(("S5", day, seed, budget, name, True), rules.get(name))
-             for day in DAYS[stage] for seed in SEEDS[stage] for budget in BUDGETS
+             for day in days for seed in seeds for budget in BUDGETS
              for name in CONTROLS + list(rules)]
-    random.Random(ORDER_SEED).shuffle(items)
+    random.Random(order_seed).shuffle(items)
     return items

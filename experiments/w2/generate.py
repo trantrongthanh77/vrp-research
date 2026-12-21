@@ -36,11 +36,12 @@ def validate(rule):
     return tuple(sorted(((rule["first"], rule["a"]), (rule["second"], rule["b"]))))
 
 
-def generate(model, count):
+def generate(model, count, *, out=OUT, prompt=PROMPT, schema=SCHEMA,
+             validator=validate, seed_start=2000, focuses=FOCUS):
     if not 20 <= count <= 30:
         raise ValueError("Expected 20 to 30 rules")
-    OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / "generated.json"
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "generated.json"
     if path.exists():
         raise FileExistsError(path)
     with urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as response:
@@ -49,9 +50,9 @@ def generate(model, count):
         raise ValueError(f"Model unavailable locally. Run ollama pull {model}")
     rules, attempts, seen = {}, [], set()
     for i in range(6 * count):
-        seed = 2000 + i
-        focus = FOCUS[i % len(FOCUS)]
-        body = dict(model=model, stream=False, prompt=PROMPT + focus, format=SCHEMA,
+        seed = seed_start + i
+        focus = focuses[i % len(focuses)]
+        body = dict(model=model, stream=False, prompt=prompt + focus, format=schema,
                     options=dict(seed=seed, temperature=1.2, num_predict=96))
         req = Request("http://127.0.0.1:11434/api/generate", json.dumps(body).encode(),
                       {"Content-Type": "application/json"})
@@ -63,7 +64,7 @@ def generate(model, count):
         attempts.append(record)
         try:
             rule = json.loads(answer["response"])
-            key = validate(rule)
+            key = validator(rule)
             if key in seen:
                 raise ValueError("Duplicate formula")
         except ValueError as exc:
@@ -73,8 +74,8 @@ def generate(model, count):
             name = f"ai{len(rules) + 1:02}"
             rules[name] = rule
             record["accepted"] = name
-        result = dict(model=model, digest=digest, prompt=PROMPT, rules=rules, attempts=attempts)
-        (OUT / "attempts.json").write_text(json.dumps(result, indent=2) + "\n")
+        result = dict(model=model, digest=digest, prompt=prompt, rules=rules, attempts=attempts)
+        (out / "attempts.json").write_text(json.dumps(result, indent=2) + "\n")
         print(i + 1, len(rules), flush=True)
         if len(rules) == count:
             path.write_text(json.dumps(result, indent=2) + "\n")

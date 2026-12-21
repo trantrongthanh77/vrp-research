@@ -5,7 +5,7 @@ loader puts on the path.
 """
 
 import numpy as np
-from _lib import assign_types, busy, counts_ok, fits, need, or_opt, ranked_kinds
+from experiments.w0_candidates._lib import assign_types, busy, counts_ok, fits, need, or_opt, ranked_kinds
 
 __all__ = ["savings_shift", "relocate", "or_opt", "busy"]
 
@@ -88,6 +88,9 @@ def relocate(inst, plan, near=8, passes=2):
             a = where[x]
             ka, pa = trips[a]
             i = pa.index(x)
+            shortened = pa[:i] + pa[i + 1:]
+            if shift is not None and len(shortened) > 2 and busy(inst, shortened) > shift:
+                continue
             gain = types[ka]["rate"] * (m[pa[i - 1], x] + m[x, pa[i + 1]] - m[pa[i - 1], pa[i + 1]])
             if len(pa) == 3:
                 gain += types[ka]["fixed"]
@@ -107,7 +110,7 @@ def relocate(inst, plan, near=8, passes=2):
             if best:
                 _, b, q = best
                 trips[b][1] = q
-                trips[a][1] = pa[:i] + pa[i + 1:]
+                trips[a][1] = shortened
                 where = {y: t for t, (_, p) in enumerate(trips) for y in p[1:-1]}
                 moved = True
         trips = [t for t in trips if len(t[1]) > 2]

@@ -53,13 +53,13 @@ def build(inst, rule):
     return or_opt(inst, plan)
 
 
-def run(item, split=None):
+def run(item, split=None, constructor=build):
     task, rule = item
 
     def builder(name):
         if name in CONTROLS:
             return w0.builder(name)
-        return lambda inst: build(inst, rule)
+        return lambda inst: constructor(inst, rule)
 
     row = w0.run(task, lambda family, day, shifted: w1.instance(family, day), builder)
     row["split"] = split or next(k for k, days in DAYS.items() if task[1] in days)
