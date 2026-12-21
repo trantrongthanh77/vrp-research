@@ -26,7 +26,6 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -235,7 +234,7 @@ def main():
     val = execute(tasks([4], [COLD, *top]))
     best = max(top, key=lambda n: (mean_gain(val, n), -top.index(n)))
     frozen = best if mean_gain(val, best) > 0 else COLD
-    shas = {n: sha256((HERE / f"{n}.py").read_bytes()).hexdigest() for n in names if n != COLD}
+    shas = {n: b0.rule_sha256(HERE / f"{n}.py") for n in names if n != COLD}
     (OUT / "frozen.json").write_text(json.dumps(dict(frozen=frozen, top=top, sha256=shas)))
     print("frozen", frozen, flush=True)
     test = execute(tasks([5], sorted({COLD, frozen}))) if frozen != COLD else []

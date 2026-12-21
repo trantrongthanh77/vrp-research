@@ -21,7 +21,6 @@ import random
 import statistics
 import sys
 from functools import cache
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -117,9 +116,9 @@ def select():
     best = max(top, key=lambda n: (mean(val, n), -top.index(n)))
     frozen = best if mean(val, best) > 0 else BASE
     files = {n: (w0.HERE if n in FROM_W0 else HERE) / f"{n}.py" for n in names}
-    shas = {n: sha256(p.read_bytes()).hexdigest() for n, p in files.items()}
-    shas["_shift"] = sha256((HERE / "_shift.py").read_bytes()).hexdigest()
-    shas["_lib"] = sha256((w0.HERE / "_lib.py").read_bytes()).hexdigest()
+    shas = {n: b0.rule_sha256(p) for n, p in files.items()}
+    shas["_shift"] = b0.rule_sha256(HERE / "_shift.py")
+    shas["_lib"] = b0.rule_sha256(w0.HERE / "_lib.py")
     (OUT / "frozen.json").write_text(json.dumps(dict(frozen=frozen, top=top, sha256=shas)))
     print("frozen", frozen, flush=True)
     test = execute(tasks([15, 16], sorted({COLD, BASE, frozen})), "select.jsonl")

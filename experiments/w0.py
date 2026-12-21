@@ -27,7 +27,6 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -228,8 +227,8 @@ def select():
     val = execute(tasks([9], [COLD, BASE, *top]), "select.jsonl")
     best = max(top, key=lambda n: (mean(val, n), -top.index(n)))
     frozen = best if mean(val, best) > 0 else BASE
-    shas = {n: sha256((HERE / f"{n}.py").read_bytes()).hexdigest() for n in names}
-    lib = sha256((HERE / "_lib.py").read_bytes()).hexdigest()
+    shas = {n: b0.rule_sha256(HERE / f"{n}.py") for n in names}
+    lib = b0.rule_sha256(HERE / "_lib.py")
     (OUT / "frozen.json").write_text(json.dumps(dict(frozen=frozen, top=top, sha256=shas, lib=lib)))
     print("frozen", frozen, flush=True)
     test = execute(tasks([10], sorted({COLD, BASE, frozen})), "select.jsonl")

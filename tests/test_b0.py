@@ -1,5 +1,6 @@
 import copy
 import json
+import tempfile
 import unittest
 from importlib.util import find_spec
 from pathlib import Path
@@ -84,6 +85,17 @@ class LoopTests(unittest.TestCase):
 
 @unittest.skipUnless((b0.CASES / "reference.json").exists(), "B0 fixture not built")
 class FixtureTests(unittest.TestCase):
+    def test_rule_hash_matches_reference_with_both_line_endings(self):
+        expected = b0.load(b0.CASES / "reference.json")["rule_sha256"]
+        source = loop.BASELINE.read_bytes().replace(b"\r\n", b"\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            rule = Path(tmp) / "rule.py"
+            for newline in (b"\n", b"\r\n"):
+                rule.write_bytes(source.replace(b"\n", newline))
+                self.assertEqual(b0.rule_sha256(rule), expected)
+            rule.write_bytes(source + b"# changed\n")
+            self.assertNotEqual(b0.rule_sha256(rule), expected)
+
     def test_reference_reproduces(self):
         ref = json.loads((b0.CASES / "reference.json").read_text())
         for split in b0.SPLITS:

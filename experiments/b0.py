@@ -25,7 +25,6 @@ import subprocess
 import sys
 import tempfile
 import time
-from hashlib import sha256
 from itertools import pairwise
 from pathlib import Path
 
@@ -282,7 +281,7 @@ def summary(rows):
 def reference():
     """Baseline scores for every starting plan, run in-process from a fresh clone."""
     rank = load_rule(BASELINE)
-    out = {"width": WIDTH, "rule_sha256": sha256(BASELINE.read_bytes()).hexdigest(),
+    out = {"width": WIDTH, "rule_sha256": b0.rule_sha256(BASELINE),
            "digests": {}, "cases": {}}
     for split in b0.SPLITS:
         for inst, st in cases(split):
@@ -300,7 +299,7 @@ def reference():
 
 def check_reproduction():
     ref = json.loads((b0.CASES / "reference.json").read_text())
-    if sha256(BASELINE.read_bytes()).hexdigest() != ref["rule_sha256"]:
+    if b0.rule_sha256(BASELINE) != ref["rule_sha256"]:
         raise SystemExit("baseline rule changed since reference.json")
     now = reference()
     bad = [k for k in ("width", "digests") if now[k] != ref[k]]
@@ -354,7 +353,7 @@ def main():
         with ATTEMPTS.open("a", encoding="utf8") as f:
             f.write(json.dumps(dict(
                 time=time.strftime("%Y-%m-%dT%H:%M:%S%z"), rule=str(args.rule),
-                rule_sha256=sha256(Path(args.rule).read_bytes()).hexdigest(),
+                rule_sha256=b0.rule_sha256(args.rule),
                 split=args.split, note=args.note, summary=total, rows=rows,
             )) + "\n")
 

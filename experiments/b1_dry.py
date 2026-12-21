@@ -22,7 +22,6 @@ import csv
 import json
 import statistics
 import time
-from hashlib import sha256
 from pathlib import Path
 
 from experiments import b0 as loop
@@ -48,7 +47,7 @@ def score(name, split, final=False):
     with (OUT / "attempts.jsonl").open("a", encoding="utf8") as f:
         f.write(json.dumps(dict(
             time=time.strftime("%Y-%m-%dT%H:%M:%S"), rule=name, split=split,
-            rule_sha256=sha256((HERE / f"{name}.py").read_bytes()).hexdigest(),
+            rule_sha256=b0.rule_sha256(HERE / f"{name}.py"),
             note=NOTE, summary=total, rows=rows)) + "\n")
     return total, rows
 
@@ -179,7 +178,7 @@ def main():
         shortlist,
         key=lambda n: (-val[n]["mean_saved_pct"], n != BASE, key(dev[n], n)),
     )
-    sha = sha256((HERE / f"{frozen}.py").read_bytes()).hexdigest()
+    sha = b0.rule_sha256(HERE / f"{frozen}.py")
     (OUT / "frozen.json").write_text(json.dumps(dict(rule=frozen, sha256=sha, top=top)))
     print("frozen", frozen, flush=True)
     for name in sorted({frozen, BASE}):

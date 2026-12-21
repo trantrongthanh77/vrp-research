@@ -35,6 +35,11 @@ def instances(split):
     return [load(p) for p in sorted((CASES / split).glob("*.json"))]
 
 
+def rule_sha256(path):
+    """Hash Python source with LF line endings on every checkout."""
+    return sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def digest(instance):
     """Hash of everything that defines the problem, not the starting plan."""
     keys = ("orders", "types", "counts", "meters", "seconds", "service", "shift")
