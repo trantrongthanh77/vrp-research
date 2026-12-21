@@ -95,6 +95,7 @@ Now increase A-L to 550 kg and reduce A-R to 450 kg. The left branch totals 1,05
 | [W0](docs/experiments/W0.md) | Warm-start benchmark with savings as the baseline: fresh days, real coordinates, R11 transfer with and without R13 shifts | [Selection](docs/experiments/W0.csv) · [R11](docs/experiments/W0-r11.csv) · [R11 with shifts](docs/experiments/W0-shift.csv) |
 | [W1](docs/experiments/W1.md) | Shift-aware constructors for S5 with the R13 8-hour shift | [Selection](docs/experiments/W1.csv) · [Intervals](docs/experiments/W1-ci.csv) |
 | [W2](docs/experiments/W2.md) | Local model search for S5 merge priorities under an 8-hour shift | [Rules](cases/w2/rules.json) · [Summary](docs/experiments/W2.csv) · [Runs](docs/experiments/W2-runs.csv) |
+| [W3](docs/experiments/W3.md) | AI versus uniform random search with 20 candidates per arm and equal solver budgets | [Rules](docs/experiments/W3-rules.json) · [Comparison](docs/experiments/W3-result.json) · [Runs](docs/experiments/W3-runs.csv) |
 | [Review guide](docs/review-2026-12-20.md) | What each of the 20 December branches changed, and which results are solid | |
 | [C0](docs/experiments/C0.md) | Solomon-format VRPTW reader, independent checker and PyVRP baseline; instance files not yet downloaded | [Tests](tests/test_c0.py) |
 

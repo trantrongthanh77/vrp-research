@@ -1,0 +1,246 @@
+{
+  "ai": {
+    "ai01": {
+      "first": "time_saved",
+      "a": -0.5,
+      "second": "shift_slack",
+      "b": -0.1
+    },
+    "ai02": {
+      "first": "asymmetry",
+      "a": 0.25,
+      "second": "weight",
+      "b": 0.5
+    },
+    "ai03": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "time_saved",
+      "b": 0.5
+    },
+    "ai04": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "weight",
+      "b": -0.5
+    },
+    "ai05": {
+      "first": "shift_slack",
+      "a": 0.5,
+      "second": "weight",
+      "b": 0.25
+    },
+    "ai06": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "weight",
+      "b": -0.25
+    },
+    "ai07": {
+      "first": "asymmetry",
+      "a": -0.5,
+      "second": "radial_gap",
+      "b": 0.25
+    },
+    "ai08": {
+      "first": "asymmetry",
+      "a": 0.5,
+      "second": "time_saved",
+      "b": -0.25
+    },
+    "ai09": {
+      "first": "time_saved",
+      "a": 0.25,
+      "second": "weight",
+      "b": -0.1
+    },
+    "ai10": {
+      "first": "time_saved",
+      "a": 0.25,
+      "second": "weight",
+      "b": 0.5
+    },
+    "ai11": {
+      "first": "asymmetry",
+      "a": 0.1,
+      "second": "time_saved",
+      "b": 0.1
+    },
+    "ai12": {
+      "first": "radial_gap",
+      "a": -0.1,
+      "second": "time_saved",
+      "b": 0.25
+    },
+    "ai13": {
+      "first": "asymmetry",
+      "a": -0.5,
+      "second": "weight",
+      "b": 0.1
+    },
+    "ai14": {
+      "first": "shift_slack",
+      "a": -0.1,
+      "second": "time_saved",
+      "b": 0.25
+    },
+    "ai15": {
+      "first": "weight",
+      "a": -0.25,
+      "second": "time_saved",
+      "b": 0.5
+    },
+    "ai16": {
+      "first": "radial_gap",
+      "a": 0.1,
+      "second": "weight",
+      "b": 0.5
+    },
+    "ai17": {
+      "first": "asymmetry",
+      "a": -0.1,
+      "second": "weight",
+      "b": -0.5
+    },
+    "ai18": {
+      "first": "asymmetry",
+      "a": 0.25,
+      "second": "time_saved",
+      "b": 0.5
+    },
+    "ai19": {
+      "first": "asymmetry",
+      "a": -0.1,
+      "second": "time_saved",
+      "b": -0.1
+    },
+    "ai20": {
+      "first": "asymmetry",
+      "a": 0.5,
+      "second": "weight",
+      "b": 0.5
+    }
+  },
+  "random": {
+    "rnd01": {
+      "first": "weight",
+      "a": 0.5,
+      "second": "load_gap",
+      "b": -0.5
+    },
+    "rnd02": {
+      "first": "time_saved",
+      "a": -0.5,
+      "second": "shift_slack",
+      "b": 0.5
+    },
+    "rnd03": {
+      "first": "link_time",
+      "a": 0.5,
+      "second": "asymmetry",
+      "b": 0.5
+    },
+    "rnd04": {
+      "first": "time_saved",
+      "a": -0.1,
+      "second": "weight",
+      "b": 0.1
+    },
+    "rnd05": {
+      "first": "link_time",
+      "a": 0.5,
+      "second": "radial_gap",
+      "b": 0.1
+    },
+    "rnd06": {
+      "first": "weight",
+      "a": -0.05,
+      "second": "shift_slack",
+      "b": -0.05
+    },
+    "rnd07": {
+      "first": "link_time",
+      "a": 0.1,
+      "second": "asymmetry",
+      "b": -0.05
+    },
+    "rnd08": {
+      "first": "link_length",
+      "a": -0.5,
+      "second": "link_time",
+      "b": -0.5
+    },
+    "rnd09": {
+      "first": "asymmetry",
+      "a": 0.05,
+      "second": "shift_slack",
+      "b": 0.25
+    },
+    "rnd10": {
+      "first": "volume",
+      "a": -0.25,
+      "second": "shift_slack",
+      "b": 0.05
+    },
+    "rnd11": {
+      "first": "radial_gap",
+      "a": -0.1,
+      "second": "load_gap",
+      "b": 0.1
+    },
+    "rnd12": {
+      "first": "link_time",
+      "a": -0.05,
+      "second": "asymmetry",
+      "b": -0.25
+    },
+    "rnd13": {
+      "first": "link_length",
+      "a": -0.5,
+      "second": "volume",
+      "b": 0.5
+    },
+    "rnd14": {
+      "first": "link_length",
+      "a": 0.25,
+      "second": "remoteness",
+      "b": -0.5
+    },
+    "rnd15": {
+      "first": "remoteness",
+      "a": 0.5,
+      "second": "shift_slack",
+      "b": -0.05
+    },
+    "rnd16": {
+      "first": "volume",
+      "a": -0.05,
+      "second": "shift_slack",
+      "b": 0.1
+    },
+    "rnd17": {
+      "first": "link_length",
+      "a": 0.1,
+      "second": "weight",
+      "b": 0.25
+    },
+    "rnd18": {
+      "first": "link_length",
+      "a": 0.05,
+      "second": "weight",
+      "b": 0.05
+    },
+    "rnd19": {
+      "first": "load_gap",
+      "a": 0.5,
+      "second": "shift_slack",
+      "b": -0.05
+    },
+    "rnd20": {
+      "first": "remoteness",
+      "a": 0.25,
+      "second": "volume",
+      "b": 0.05
+    }
+  }
+}

@@ -71,3 +71,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## W2 · 21/12/2026
 
 [W2](experiments/W2.md) dùng Qwen 2.5 0.5B chạy tại máy để sinh 20 công thức ghép tuyến cho S5. Sau 232 lượt, cả ba ứng viên vào kiểm định đều thua money_oropt. Ứng viên gần nhất tốn thêm 0,12%. Giữ money_oropt làm mốc và giữ kín ngày 23–24.
+
+## W3 · 21/12/2026
+
+[W3](experiments/W3.md) so 20 công thức AI của W2 với 20 công thức ngẫu nhiên trên ngày 25–32. Sau 516 lượt, công thức AI được chọn tốn hơn công thức ngẫu nhiên 0,057% trên tập thử cuối. Khoảng tin cậy chứa 0. Cả hai đều tốn hơn money_oropt, nên giữ mốc này. Ngày 23–24 vẫn chưa mở.
