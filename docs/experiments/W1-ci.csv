@@ -1,12 +1,12 @@
-comparison,pairs,wins,mean_pct,ci_low,ci_high
-test S5: money_oropt vs savings,20,16,0.797,0.384,1.214
-test S5: money_oropt vs cold,20,18,1.383,0.927,1.839
-test S5: savings vs cold,20,16,0.586,0.153,1.049
-"R11 S4 shift 5 s: money_oropt vs savings, two runs",20,12,0.192,-0.057,0.438
-"R11 S4 shift 5 s: savings vs cold, two runs",20,20,3.342,3.049,3.62
-"R11 S4 shift 20 s: money_oropt vs savings, two runs",20,12,0.003,-0.269,0.249
-"R11 S4 shift 20 s: savings vs cold, two runs",20,20,1.758,1.462,2.07
-"R11 S5 shift 5 s: money_oropt vs savings, two runs",20,12,0.418,0.086,0.76
-"R11 S5 shift 5 s: savings vs cold, two runs",20,13,0.349,0.124,0.569
-"R11 S5 shift 20 s: money_oropt vs savings, two runs",20,13,0.291,0.088,0.496
-"R11 S5 shift 20 s: savings vs cold, two runs",20,12,0.086,-0.243,0.395
+comparison,pairs,seeds,wins,mean_pct,ci_low,ci_high
+test S5: money_oropt vs savings,20,5,16,0.797,0.447,1.177
+test S5: money_oropt vs cold,20,5,18,1.383,1.045,1.844
+test S5: savings vs cold,20,5,16,0.586,0.166,0.905
+"R11 S4 shift 5 s: money_oropt vs savings, two runs",20,10,12,0.192,-0.099,0.479
+"R11 S4 shift 5 s: savings vs cold, two runs",20,10,20,3.342,2.957,3.678
+"R11 S4 shift 20 s: money_oropt vs savings, two runs",20,10,12,0.003,-0.335,0.326
+"R11 S4 shift 20 s: savings vs cold, two runs",20,10,20,1.758,1.382,2.169
+"R11 S5 shift 5 s: money_oropt vs savings, two runs",20,10,12,0.418,-0.039,0.864
+"R11 S5 shift 5 s: savings vs cold, two runs",20,10,13,0.349,0.055,0.649
+"R11 S5 shift 20 s: money_oropt vs savings, two runs",20,10,13,0.291,0.06,0.524
+"R11 S5 shift 20 s: savings vs cold, two runs",20,10,12,0.086,-0.373,0.477

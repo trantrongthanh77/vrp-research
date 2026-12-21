@@ -1,4 +1,8 @@
+import csv
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from importlib.util import find_spec
 
 from vrp import b0
@@ -6,6 +10,26 @@ from vrp import b0
 
 @unittest.skipUnless(all(find_spec(x) for x in ("numpy", "pyvrp")), "Research dependencies required")
 class W1Tests(unittest.TestCase):
+    def test_seed_interval_keeps_repeats_together(self):
+        from experiments.w1 import seed_interval
+
+        result = seed_interval("paired", [(1, 3), (2, -2), (1, -3), (2, 2)])
+        self.assertEqual((result["pairs"], result["seeds"], result["wins"]), (4, 2, 2))
+        self.assertEqual((result["ci_low"], result["ci_high"]), (0, 0))
+        with self.assertRaises(ValueError):
+            seed_interval("missing repeat", [(1, 3), (2, -2), (1, -3)])
+
+    def test_intervals_from_published_csv_without_frozen_file(self):
+        from experiments import w1
+
+        with (w1.w0.DOCS / "W1-ci.csv").open(newline="") as f:
+            expected = list(csv.DictReader(f))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(w1, "OUT", Path(tmp)),                 patch.object(w1.w0, "write") as write, patch("builtins.print"):
+            w1.intervals()
+        name, rows = write.call_args.args
+        self.assertEqual(name, "W1-ci.csv")
+        self.assertEqual([{k: str(v) for k, v in row.items()} for row in rows], expected)
+
     def test_shift_rules_keep_the_shift(self):
         import numpy as np
 

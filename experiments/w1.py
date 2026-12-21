@@ -15,6 +15,7 @@ dev, 14 val, 15-16 test. PyVRP seeds 21-25. Budgets 5 and 20 seconds.
 """
 
 import argparse
+import csv
 import importlib.util
 import json
 import random
@@ -143,40 +144,74 @@ def transfer():
         print(r)
 
 
+def seed_interval(label, pairs):
+    """Resample whole seeds so repeated timings and budgets stay together."""
+    groups = {}
+    for seed, gain in pairs:
+        groups.setdefault(seed, []).append(gain)
+    if not groups or len({len(v) for v in groups.values()}) != 1:
+        raise ValueError(f"Missing or unbalanced seed groups for {label}")
+    values = [statistics.fmean(groups[k]) for k in sorted(groups)]
+    rng = random.Random(0)
+    means = sorted(statistics.fmean(rng.choices(values, k=len(values))) for _ in range(10_000))
+    return dict(comparison=label, pairs=len(pairs), seeds=len(values),
+                wins=sum(gain > 0 for _, gain in pairs),
+                mean_pct=round(statistics.fmean(values), 3),
+                ci_low=round(means[250], 3), ci_high=round(means[9749], 3))
+
+
 def intervals():
-    """Paired gains with a fixed-seed bootstrap 95% interval of the mean."""
-    import csv
-    import random
+    """Rebuild the report from the published CSV files alone."""
+    def read(name):
+        with (w0.DOCS / name).open(newline="", encoding="utf8") as f:
+            return list(csv.DictReader(f))
 
-    def pairs(name, family, a, b, split=None, budget=None):
-        rows = [r for r in csv.DictReader((w0.DOCS / name).open())
-                if r["family"] == family and (split is None or r["split"] == split)
-                and (budget is None or r["budget"] == str(budget))]
-        key = lambda r: (r["day"], r["seed"], r["budget"])  # noqa: E731
-        ref = {key(r): int(r["final_vnd"]) for r in rows if r["method"] == b}
-        return [100 * (ref[key(r)] - int(r["final_vnd"])) / ref[key(r)]
-                for r in rows if r["method"] == a]
+    def pairs(rows, a, b):
+        def costs(method):
+            result = {}
+            for r in rows:
+                if r["method"] != method:
+                    continue
+                key = (r["day"], int(r["seed"]), r["budget"])
+                if key in result:
+                    raise ValueError(f"Duplicate {method} run for {key}")
+                result[key] = int(r["final_vnd"])
+            return result
 
-    def row(label, v):
-        rng = random.Random(0)
-        means = sorted(statistics.fmean(rng.choices(v, k=len(v))) for _ in range(10_000))
-        return dict(comparison=label, pairs=len(v), wins=sum(x > 0 for x in v),
-                    mean_pct=round(statistics.fmean(v), 3),
-                    ci_low=round(means[250], 3), ci_high=round(means[9749], 3))
+        trial, ref = costs(a), costs(b)
+        if not ref or trial.keys() != ref.keys():
+            raise ValueError(f"Unpaired runs for {a} vs {b}")
+        return [(k[1], 100 * (v - trial[k]) / v) for k, v in ref.items()]
 
-    frozen = json.loads((OUT / "frozen.json").read_text())["frozen"]
-    out = [row(f"test S5: {frozen} vs savings", pairs("W1-runs.csv", "S5", frozen, BASE, "test")),
-           row(f"test S5: {frozen} vs cold", pairs("W1-runs.csv", "S5", frozen, COLD, "test")),
-           row("test S5: savings vs cold", pairs("W1-runs.csv", "S5", BASE, COLD, "test"))]
+    test = [r for r in read("W1-runs.csv") if r["split"] == "test" and r["family"] == "S5"]
+    selected = {r["method"] for r in test} - {BASE, COLD}
+    if len(selected) > 1:
+        raise ValueError("Multiple challengers in W1 test data")
+    comparisons = [(BASE, COLD)]
+    transfer_pairs = [(BASE, COLD)]
+    if selected:
+        frozen = selected.pop()
+        comparisons = [(frozen, BASE), (frozen, COLD)] + comparisons
+        transfer_pairs.insert(0, (frozen, BASE))
+    out = [seed_interval(f"test S5: {a} vs {b}", pairs(test, a, b)) for a, b in comparisons]
+    w0_rows = read("W0-shift-runs.csv")
+    w1_rows = read("W1-r11-runs.csv")
     for fam in ("S4", "S5"):
         for budget in BUDGETS:
-            # W0-shift and W1-r11 ran the same setting twice; pool them.
-            v = (pairs("W0-shift-runs.csv", fam, frozen, BASE, budget=budget)
-                 + pairs("W1-r11-runs.csv", fam, frozen, BASE, budget=budget))
-            out.append(row(f"R11 {fam} shift {budget} s: {frozen} vs savings, two runs", v))
-            v = (pairs("W0-shift-runs.csv", fam, BASE, COLD, budget=budget)
-                 + pairs("W1-r11-runs.csv", fam, BASE, COLD, budget=budget))
-            out.append(row(f"R11 {fam} shift {budget} s: savings vs cold, two runs", v))
+            def subset(rows):
+                return [r for r in rows if r["family"] == fam and r["budget"] == str(budget)]
+
+            old, new = subset(w0_rows), subset(w1_rows)
+            for a, b in transfer_pairs:
+                gains = pairs(new, a, b)
+                label = f"R11 {fam} shift {budget} s: {a} vs {b}"
+                if any(r["method"] == a for r in old):
+                    repeat = pairs(old, a, b)
+                    if sorted(k for k, _ in repeat) != sorted(k for k, _ in gains):
+                        raise ValueError(f"Different seeds across runs for {label}")
+                    gains += repeat
+                    label += ", two runs"
+                out.append(seed_interval(label, gains))
     w0.write("W1-ci.csv", out)
     for r in out:
         print(r)
