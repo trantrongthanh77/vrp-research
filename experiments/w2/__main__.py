@@ -64,7 +64,7 @@ def report(rows, folder):
             gains = w0.paired(group, method, BASE)
             failed = sum(r["status"] != "ok" for r in group if r["method"] == method)
             summary.append(dict(split=stage, method=method, pairs=len(gains), failed=failed,
-                                wins=sum(x > 0 for x in gains),
+                                wins=sum(x > 0 for x in gains) if not failed else None,
                                 mean_pct=round(statistics.fmean(gains), 4) if not failed else None))
     for name, data, fields in [("W2-runs", rows, w0.FIELDS), ("W2", summary, list(summary[0]))]:
         with (folder / f"{name}.csv").open("w", newline="") as f:

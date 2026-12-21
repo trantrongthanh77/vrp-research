@@ -1,0 +1,12 @@
+{
+  "top": [
+    "ai11",
+    "ai08",
+    "ai05"
+  ],
+  "winner": null,
+  "result": {
+    "success": false,
+    "reason": "No eligible challenger improved validation"
+  }
+}

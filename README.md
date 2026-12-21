@@ -4,7 +4,7 @@
 
 This repository uses the Vehicle Routing Problem (VRP) to study algorithm design and evaluation. It combines small problems with known answers, road networks in Vietnam, solver benchmarks with up to 1,000 stops, and an interactive route editor.
 
-The current experiments establish baselines with PyVRP and Google OR-Tools. Automated heuristic discovery is the next research question. The results below come from a hand-specified route elimination algorithm.
+The current experiments establish baselines with PyVRP and Google OR-Tools. [W2](docs/experiments/W2.md) evaluates model-generated merge priorities on fresh delivery days. The results below come from a hand-specified route elimination algorithm.
 
 [Quick start](#quick-start) · [Latest results](#latest-results) · [Research directions](#research-directions) · [Experiment index](#experiment-index)
 
@@ -50,7 +50,7 @@ The solver ran for 20 seconds per configuration. Post-processing took another 7�
 | Track | Question | Next experiment |
 | --- | --- | --- |
 | Applied optimization | Do cheaper plans still fit within a working day? | [R13](docs/experiments/R13.md) replayed R11 and R12 with service times and shift limits, then re-solved with hard shifts. Next, add delivery windows. |
-| Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | [B0](docs/experiments/B0.md) froze a first evaluator: 45 starting plans split by family and day, an independent validator and an isolated runner for insertion rules. A [B1 dry run](docs/experiments/B1-dry.md) found no post-processing rule that beat the baseline. A [warm-start run](docs/experiments/B1-warm.md) did: a classic savings start beat PyVRP's own start at equal total time, by 1.0% and 0.7% at 20 seconds on R11. [W0](docs/experiments/W0.md) packaged that setting; a cost-aware savings with or-opt then beat savings by 0.2–0.7%, but not under 8-hour shifts. Next, ask a model to beat it on fresh test days. |
+| Automated algorithm discovery | Can a language model discover a heuristic that generalizes? | [B0](docs/experiments/B0.md) froze a first evaluator: 45 starting plans split by family and day, an independent validator and an isolated runner for insertion rules. A [B1 dry run](docs/experiments/B1-dry.md) found no post-processing rule that beat the baseline. A [warm-start run](docs/experiments/B1-warm.md) did: a classic savings start beat PyVRP's own start at equal total time, by 1.0% and 0.7% at 20 seconds on R11. [W0](docs/experiments/W0.md) packaged that setting; a cost-aware savings with or-opt then beat savings by 0.2–0.7%, but not under 8-hour shifts. [W2](docs/experiments/W2.md) compares 20 model-generated rules with that baseline. |
 | External benchmarks | Do improvements transfer to standard problems with time windows? | Validate the scoring rules on public test instances and publish a reproducible solver baseline before attempting a competition submission. |
 
 The [research roadmap](docs/roadmap.md) connects [applied optimization](docs/roadmap.md#a-applied-optimization), [automated algorithm discovery](docs/roadmap.md#b-automated-algorithm-discovery) and [external benchmarks](docs/roadmap.md#c-external-benchmarks). Start with the [first research cycle](docs/roadmap.md#first-research-cycle).
@@ -94,6 +94,7 @@ Now increase A-L to 550 kg and reduce A-R to 450 kg. The left branch totals 1,05
 | [B1 warm start](docs/experiments/B1-warm.md) | Initial-plan constructors for PyVRP at equal total time, dev/val/test protocol, then the full R11 instances | [Summary](docs/experiments/B1-warm.csv) · [R11 transfer](docs/experiments/B1-warm-r11.csv) |
 | [W0](docs/experiments/W0.md) | Warm-start benchmark with savings as the baseline: fresh days, real coordinates, R11 transfer with and without R13 shifts | [Selection](docs/experiments/W0.csv) · [R11](docs/experiments/W0-r11.csv) · [R11 with shifts](docs/experiments/W0-shift.csv) |
 | [W1](docs/experiments/W1.md) | Shift-aware constructors for S5 with the R13 8-hour shift | [Selection](docs/experiments/W1.csv) · [Intervals](docs/experiments/W1-ci.csv) |
+| [W2](docs/experiments/W2.md) | Local model search for S5 merge priorities under an 8-hour shift | [Rules](cases/w2/rules.json) · [Summary](docs/experiments/W2.csv) · [Runs](docs/experiments/W2-runs.csv) |
 | [Review guide](docs/review-2026-12-20.md) | What each of the 20 December branches changed, and which results are solid | |
 | [C0](docs/experiments/C0.md) | Solomon-format VRPTW reader, independent checker and PyVRP baseline; instance files not yet downloaded | [Tests](tests/test_c0.py) |
 

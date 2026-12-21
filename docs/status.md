@@ -67,3 +67,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## W1 và hướng dẫn review
 
 [W1](experiments/W1.md): thử 6 luật dựng có tính ca 8 giờ cho S5. Luật chỉ tính ca không giúp. money_oropt từ W0 lại được chọn, rẻ hơn savings 0,80% trên 20 cặp thử cuối. [Hướng dẫn review](review-2026-12-20.md) tóm tắt các nhánh ngày 20/12 theo thứ tự và chỉ ra kết luận nào chắc.
+
+## W2 · 21/12/2026
+
+[W2](experiments/W2.md) dùng Qwen 2.5 0.5B chạy tại máy để sinh 20 công thức ghép tuyến cho S5. Sau 232 lượt, cả ba ứng viên vào kiểm định đều thua money_oropt. Ứng viên gần nhất tốn thêm 0,12%. Giữ money_oropt làm mốc và giữ kín ngày 23–24.
