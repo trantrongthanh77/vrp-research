@@ -1,4 +1,4 @@
-"""Recompute both selections and the paired W3 comparison from individual runs."""
+"""Recompute both selections and the paired comparison from individual runs."""
 
 import csv
 import json
@@ -9,7 +9,8 @@ from tempfile import TemporaryDirectory
 from experiments import r12_seeds, w0
 from experiments.w2.worker import BASE, CONTROLS
 from experiments.w3.benchmark import select, shortlist, verify
-from experiments.w3.protocol import ARMS, BUDGETS, DAYS, candidates
+from experiments.w3 import protocol as w3
+from experiments.w3.protocol import ARMS
 
 
 def comparison(rows, method, reference, interval=False):
@@ -53,14 +54,14 @@ def comparison(rows, method, reference, interval=False):
     return result
 
 
-def analyze(rows):
-    groups = candidates()
+def analyze(rows, protocol=w3):
+    groups = protocol.candidates()
     names = groups
     result, summary = {}, []
-    for stage in DAYS:
+    for stage in protocol.DAYS:
         part = [r for r in rows if r["split"] == stage]
         selected = select(groups, names)
-        verify(part, stage, selected)
+        verify(part, stage, selected, protocol)
         for method in [*selected, *CONTROLS]:
             if method == BASE:
                 continue
@@ -70,14 +71,14 @@ def analyze(rows):
             names = result["shortlist"] = shortlist(part, names, 3)
         elif stage == "val":
             names = result["frozen"] = shortlist(part, names, 1)
-    if any(r["split"] not in DAYS for r in rows):
+    if any(r["split"] not in protocol.DAYS for r in rows):
         raise ValueError("Unknown split")
     test = [r for r in rows if r["split"] == "test"]
     ai, rnd = (names[k][0] for k in ARMS)
     result["primary"] = comparison(test, ai, rnd, interval=True)
     result["by_budget"] = {
         str(b): comparison([r for r in test if r["budget"] == b], ai, rnd, interval=True)
-        for b in BUDGETS
+        for b in protocol.BUDGETS
     }
     result["against_baseline"] = {
         arm: comparison(test, names[arm][0], BASE, interval=True) for arm in ARMS
@@ -92,17 +93,19 @@ def write_csv(path, rows, fields):
         writer.writerows(rows)
 
 
-def publish(rows, folder):
-    result, summary = analyze(rows)
-    write_csv(folder / "W3-runs.csv", rows, w0.FIELDS)
-    write_csv(folder / "W3.csv", summary, list(summary[0]))
-    for name, data in [("W3-rules", candidates()), ("W3-result", result)]:
-        (folder / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
+def publish(rows, folder, protocol=w3):
+    name = protocol.NAME
+    result, summary = analyze(rows, protocol)
+    write_csv(folder / f"{name}-runs.csv", rows, w0.FIELDS)
+    write_csv(folder / f"{name}.csv", summary, list(summary[0]))
+    for stem, data in [(f"{name}-rules", protocol.candidates()), (f"{name}-result", result)]:
+        (folder / f"{stem}.json").write_text(json.dumps(data, indent=2) + "\n")
     return result
 
 
-def check(folder=w0.DOCS):
-    with (folder / "W3-runs.csv").open(newline="", encoding="utf8") as f:
+def check(folder=w0.DOCS, protocol=w3):
+    name = protocol.NAME
+    with (folder / f"{name}-runs.csv").open(newline="", encoding="utf8") as f:
         rows = list(csv.DictReader(f))
     for row in rows:
         for k in ("day", "seed", "budget"):
@@ -110,8 +113,8 @@ def check(folder=w0.DOCS):
         row["shifted"] = row["shifted"] == "True"
         row["final_vnd"] = int(row["final_vnd"]) if row["final_vnd"] else None
     with TemporaryDirectory() as temp:
-        result = publish(rows, Path(temp))
-        for filename in ("W3-rules.json", "W3-result.json", "W3.csv"):
+        result = publish(rows, Path(temp), protocol)
+        for filename in (f"{name}-rules.json", f"{name}-result.json", f"{name}.csv"):
             if (folder / filename).read_text() != (Path(temp) / filename).read_text():
                 raise ValueError(f"Mismatch in {filename}")
     return result

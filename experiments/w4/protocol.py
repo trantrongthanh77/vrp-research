@@ -2,10 +2,12 @@
 
 import json
 import random
+from functools import partial
 from itertools import product
+from types import SimpleNamespace
 
-from experiments.w3.protocol import ARMS, BUDGETS, COUNT, schedule
-from experiments.w4.generate import OPTIONS, OUT, ROOT, RULES, validate
+from experiments.w3.protocol import BUDGETS, COUNT, schedule
+from experiments.w4.generate import OPTIONS, OUT, RULES, validate
 
 NAME = "W4"
 WORKER = "experiments.w4.worker"
@@ -25,9 +27,11 @@ def space():
         yield rule
 
 
-def candidates():
-    ai = json.loads(RULES.read_text())["rules"]
-    if len(ai) != COUNT or len({validate(v) for v in ai.values()}) != COUNT:
+def candidates(source=RULES):
+    ai = json.loads(source.read_text())["rules"]
+    if set(ai) != {f"ai{i:02}" for i in range(1, COUNT + 1)}:
+        raise ValueError("Expected AI candidate identifiers ai01 through ai20")
+    if len({validate(v) for v in ai.values()}) != COUNT:
         raise ValueError("Expected 20 distinct W4 pipelines")
     sampled = random.Random(SAMPLE_SEED).sample(list(space()), COUNT)
     return {"ai": ai, "random": {f"rnd{i:02}": r for i, r in enumerate(sampled, 1)}}
@@ -35,3 +39,10 @@ def candidates():
 
 def tasks(stage, rules):
     return schedule(DAYS[stage], SEEDS[stage], rules, ORDER_SEED)
+
+
+def with_rules(source):
+    """Keep a fresh model batch separate from the published W4 inputs."""
+    return SimpleNamespace(NAME=NAME, WORKER=WORKER, DAYS=DAYS, SEEDS=SEEDS,
+                           SAMPLE_SEED=SAMPLE_SEED, ORDER_SEED=ORDER_SEED, BUDGETS=BUDGETS,
+                           tasks=tasks, candidates=partial(candidates, source))
