@@ -96,6 +96,7 @@ class W5Tests(unittest.TestCase):
         self.assertEqual(r["contrast"], "ai06_vs_baseline")
         self.assertEqual(r["pairs"], 15)
         self.assertEqual(r["start_wins"], 3)
+        self.assertEqual(r["same_start_days"], 0)
         self.assertEqual(r["wins"], 3)
         self.assertEqual(r["start_pct"], 1)
         self.assertEqual(r["mean_pct"], 0.444444)

@@ -66,7 +66,10 @@ def summarize(rows):
 
         # The same starting plan is repeated in all five solver runs.
         starts = {d: gain(d, SEEDS[0], "start_vnd") for d in DAYS}
-        counts = dict(contrast=name, start_pct=round(statistics.fmean(starts.values()), 6),
+        identical = sum(all(index[d, SEEDS[0], a]["plan"] == index[d, SEEDS[0], b]["plan"]
+                            for a, b in pairs) for d in DAYS)
+        counts = dict(contrast=name, same_start_days=identical,
+                      start_pct=round(statistics.fmean(starts.values()), 6),
                       start_wins=sum(x > 0 for x in starts.values()))
         for clock in CLOCKS:
             for t in SECONDS:

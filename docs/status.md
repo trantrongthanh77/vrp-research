@@ -79,3 +79,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## W4 · 21/12/2026
 
 [W4](experiments/W4.md) thử 20 chiến lược do Qwen chọn và 20 chiến lược ngẫu nhiên trên ngày 33–40. Cả hai ứng viên cuối đều dùng savings, phân xe theo chi phí, chuyển đơn và or-opt. Trên 20 cặp thử cuối, AI tốn hơn nhóm ngẫu nhiên 0,007% (KTC mức tiết kiệm −0,347% đến +0,333%). Cả hai chưa đạt mức tiết kiệm 0,5% so với money_oropt. Giữ mốc này.
+
+## W5 · 21/12/2026
+
+[W5](experiments/W5.md) tách từng bước dựng tuyến trong 240 lượt trên ngày 41–43. Sau 20 giây, ai06 tiết kiệm 0,116% so với money_oropt, chưa đạt 0,5%. Lợi thế trung bình của or-opt giảm từ 0,744% xuống −0,059%. Phân xe theo chi phí thấp nhất cho cùng phương án đầu khi bật và tắt trên cả ba ngày. [Biểu đồ](experiments/W5.html) tách tổng thời gian và thời gian riêng của PyVRP.
