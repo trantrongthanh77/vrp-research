@@ -107,10 +107,14 @@ def min_cost(inst, plan):
     for i, (_, path) in enumerate(plan):
         kg, vol = map(sum, zip(*(inst["orders"][x] for x in path[1:-1])))
         distance = sum(int(inst["M"][a, b]) for a, b in pairwise(path))
+        assigned_arc = False
         for j, kind in enumerate(slots):
             if fits(inst, kind, kg, vol):
                 t = inst["types"][kind]
                 solver.add_arc_with_cost(i, j, t["fixed"] + t["rate"] * distance)
+                assigned_arc = True
+        if not assigned_arc:
+            raise ValueError("No vehicle can serve this route")
     for i in range(len(plan), len(slots)):
         for j in range(len(slots)):
             solver.add_arc_with_cost(i, j, 0)

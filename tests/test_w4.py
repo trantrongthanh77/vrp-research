@@ -52,6 +52,14 @@ class W4Tests(unittest.TestCase):
         inst["orders"][2][1] = 100
         self.assertEqual([r[0] for r in min_cost(inst, plan)], [0, 1])
 
+    def test_infeasible_assignment_rejected(self):
+        from experiments.w4.operators import min_cost
+
+        inst = self.case()
+        inst["orders"][2][1] = 151
+        with self.assertRaises(ValueError):
+            min_cost(inst, [[0, [0, 1, 0]], [1, [0, 2, 0]]])
+
     def test_insertion_respects_shift_and_fleet(self):
         from experiments.w4.operators import farthest_insert
 

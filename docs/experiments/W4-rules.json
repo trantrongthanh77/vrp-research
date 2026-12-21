@@ -1,0 +1,246 @@
+{
+  "ai": {
+    "ai01": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai02": {
+      "start": "remote_clusters",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai03": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "ai04": {
+      "start": "cluster12",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai05": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "ai06": {
+      "start": "savings",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai07": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai08": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai09": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai10": {
+      "start": "remote_first",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "off"
+    },
+    "ai11": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai12": {
+      "start": "savings",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "after"
+    },
+    "ai13": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai14": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "after"
+    },
+    "ai15": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "after"
+    },
+    "ai16": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "after"
+    },
+    "ai17": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "ai18": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "ai19": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "ai20": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "off"
+    }
+  },
+  "random": {
+    "rnd01": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "after"
+    },
+    "rnd02": {
+      "start": "cluster12",
+      "vehicles": "load",
+      "transfer": "twice",
+      "or_opt": "off"
+    },
+    "rnd03": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "both"
+    },
+    "rnd04": {
+      "start": "cluster6",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "rnd05": {
+      "start": "farthest_insert",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "off"
+    },
+    "rnd06": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "near6",
+      "or_opt": "after"
+    },
+    "rnd07": {
+      "start": "cluster12",
+      "vehicles": "min_cost",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "rnd08": {
+      "start": "cluster12",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "both"
+    },
+    "rnd09": {
+      "start": "cluster6",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "before"
+    },
+    "rnd10": {
+      "start": "remote_clusters",
+      "vehicles": "min_cost",
+      "transfer": "twice",
+      "or_opt": "both"
+    },
+    "rnd11": {
+      "start": "remote_clusters",
+      "vehicles": "load",
+      "transfer": "none",
+      "or_opt": "off"
+    },
+    "rnd12": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "twice",
+      "or_opt": "before"
+    },
+    "rnd13": {
+      "start": "savings",
+      "vehicles": "load",
+      "transfer": "near6",
+      "or_opt": "before"
+    },
+    "rnd14": {
+      "start": "remote_first",
+      "vehicles": "load",
+      "transfer": "near6",
+      "or_opt": "before"
+    },
+    "rnd15": {
+      "start": "savings",
+      "vehicles": "min_cost",
+      "transfer": "near6",
+      "or_opt": "before"
+    },
+    "rnd16": {
+      "start": "remote_first",
+      "vehicles": "load",
+      "transfer": "near6",
+      "or_opt": "both"
+    },
+    "rnd17": {
+      "start": "cluster12",
+      "vehicles": "load",
+      "transfer": "twice",
+      "or_opt": "before"
+    },
+    "rnd18": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "near16",
+      "or_opt": "before"
+    },
+    "rnd19": {
+      "start": "farthest_insert",
+      "vehicles": "load",
+      "transfer": "twice",
+      "or_opt": "both"
+    },
+    "rnd20": {
+      "start": "cluster12",
+      "vehicles": "load",
+      "transfer": "none",
+      "or_opt": "after"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "shortlist": {
+    "ai": [
+      "ai06",
+      "ai12",
+      "ai08"
+    ],
+    "random": [
+      "rnd13",
+      "rnd15",
+      "rnd09"
+    ]
+  },
+  "frozen": {
+    "ai": [
+      "ai06"
+    ],
+    "random": [
+      "rnd15"
+    ]
+  },
+  "primary": {
+    "method": "ai06",
+    "versus": "rnd15",
+    "pairs": 20,
+    "failed": 0,
+    "wins": 12,
+    "mean_pct": -0.00676,
+    "seeds": 5,
+    "ci_low": -0.346649,
+    "ci_high": 0.33313,
+    "favored": null
+  },
+  "by_budget": {
+    "5": {
+      "method": "ai06",
+      "versus": "rnd15",
+      "pairs": 10,
+      "failed": 0,
+      "wins": 4,
+      "mean_pct": -0.223277,
+      "seeds": 5,
+      "ci_low": -0.671307,
+      "ci_high": 0.230404,
+      "favored": null
+    },
+    "20": {
+      "method": "ai06",
+      "versus": "rnd15",
+      "pairs": 10,
+      "failed": 0,
+      "wins": 8,
+      "mean_pct": 0.209758,
+      "seeds": 5,
+      "ci_low": -0.027977,
+      "ci_high": 0.447493,
+      "favored": null
+    }
+  },
+  "against_baseline": {
+    "ai": {
+      "method": "ai06",
+      "versus": "money_oropt",
+      "pairs": 20,
+      "failed": 0,
+      "wins": 7,
+      "mean_pct": -0.087603,
+      "seeds": 5,
+      "ci_low": -0.17869,
+      "ci_high": 0.062361,
+      "favored": null,
+      "meets_w2_target": false
+    },
+    "random": {
+      "method": "rnd15",
+      "versus": "money_oropt",
+      "pairs": 20,
+      "failed": 0,
+      "wins": 7,
+      "mean_pct": -0.083718,
+      "seeds": 5,
+      "ci_low": -0.370773,
+      "ci_high": 0.196756,
+      "favored": null,
+      "meets_w2_target": false
+    }
+  }
+}

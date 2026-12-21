@@ -75,3 +75,7 @@ Báo cáo dùng runs/r10/S4/500.npz, runs/r10/S5/500.npz và runs/r11. Lệnh py
 ## W3 · 21/12/2026
 
 [W3](experiments/W3.md) so 20 công thức AI của W2 với 20 công thức ngẫu nhiên trên ngày 25–32. Sau 516 lượt, công thức AI được chọn tốn hơn công thức ngẫu nhiên 0,057% trên tập thử cuối. Khoảng tin cậy chứa 0. Cả hai đều tốn hơn money_oropt, nên giữ mốc này. Ngày 23–24 vẫn chưa mở.
+
+## W4 · 21/12/2026
+
+[W4](experiments/W4.md) thử 20 chiến lược do Qwen chọn và 20 chiến lược ngẫu nhiên trên ngày 33–40. Cả hai ứng viên cuối đều dùng savings, phân xe theo chi phí, chuyển đơn và or-opt. Trên 20 cặp thử cuối, AI tốn hơn nhóm ngẫu nhiên 0,007% (KTC mức tiết kiệm −0,347% đến +0,333%). Cả hai chưa đạt mức tiết kiệm 0,5% so với money_oropt. Giữ mốc này.
